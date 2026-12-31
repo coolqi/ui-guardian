@@ -6,22 +6,20 @@
 
 ## 我想在自己的项目里用
 
-[三步接入](https://coolqi.github.io/ui-guardian/#setup) · [原理与练习](docs/project-cli.md)
+[npm](https://www.npmjs.com/package/ui-guardian) · [接入向导](https://coolqi.github.io/ui-guardian/#setup) · [实操指南](docs/onboarding.md)
 
-网页只演示内置组件。要查你自己的组件库，在已安装依赖的可信 React 项目根目录执行（Node 22.14+）：
+在已安装依赖的可信 React 项目根目录运行（Node 22.14+、npm）：
 
 ```sh
-npm install -D https://coolqi.github.io/ui-guardian/ui-guardian-0.3.0.tgz
-npx --no-install ui-guardian init --dry-run
-npx --no-install ui-guardian init --assistants codex
-npx --no-install ui-guardian doctor
-npx --no-install ui-guardian search Modal
+npx ui-guardian init
+npx ui-guardian doctor
 ```
 
-第二步只预览，核对识别结果之后再初始化。如果没识别到，改用 `--libraries @team/ui,antd` 指定真实包名和顺序。重新打开受信任的项目，告诉 Codex：「请使用 $ui-guardian 规划称重弹窗，步长 0.25 kg。给出组件和属性依据，先别改代码。」已有配置不会被覆盖。仓库根目录的 npm run review 使用演示库，项目 CLI 则使用当前项目索引。
+按提示确认组件库顺序，选择 Codex、Claude Code、Cursor 或 none。想将版本锁定在项目中，可先执行 `npm install -D ui-guardian@0.3.0`。已有配置不会被覆盖。
 
+重新打开项目，问助手：「请用 UI Guardian 规划称重弹窗，步长 0.25 kg。给出组件、属性和源码行号，先别改代码。」
 
-**Project CLI 0.3.0：** 安装后直接执行 `npx --no-install ui-guardian init` 进入交互引导，可选择 Codex、Claude Code、Cursor。项目 CLI 的 `review --staged` 使用自己的组件索引，区别于仓库的演示审查。[实操指南](docs/onboarding.md) · [下载安装包](https://coolqi.github.io/ui-guardian/ui-guardian-0.3.0.tgz)
+用 `npx ui-guardian review --staged` 只读检查暂存的 JSX。项目 CLI 使用你的本地组件索引，网页和仓库根目录的 npm run review 则使用示例库。[备用安装包](https://coolqi.github.io/ui-guardian/ui-guardian-0.3.0.tgz)
 
 ![不等宽布局与现有 Grid 对照](docs/media/overview.png)
 

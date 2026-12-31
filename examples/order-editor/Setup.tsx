@@ -58,6 +58,24 @@ export function Setup() {
           "在已安装依赖的可信 React 项目根目录执行，需 Node 22.14+ 和 npm。",
         )}
       </p>
+      <div className="ug-card" style={{ marginBottom: 20 }}>
+        <article>
+          <h2>
+            {t("Quick start · interactive terminal", "快速开始 · 交互式终端")}
+          </h2>
+          <p>
+            {t(
+              "Run init first, choose your libraries and assistant, then run doctor. For a pinned installation use the alternative below.",
+              "先运行 init，按提示选择组件库和助手，再运行 doctor。下方是另一种固定版本的安装方式，不需要重复执行。",
+            )}
+          </p>
+          <Snippet zh={zh} text="npx ui-guardian init" />
+          <Snippet zh={zh} text="npx ui-guardian doctor" />
+          <a href="https://www.npmjs.com/package/ui-guardian">
+            {t("View on npm", "查看 npm 包")}
+          </a>
+        </article>
+      </div>
       <div className="ug-card">
         <div className="ug-tabs">
           {[
@@ -93,7 +111,7 @@ export function Setup() {
           <Snippet
             key={mode}
             zh={zh}
-            text={`npm install -D ${pkg}\nnpx --no-install ui-guardian init${libs} --dry-run`}
+            text={`npm install -D ui-guardian@0.3.0\nnpx --no-install ui-guardian init${libs} --dry-run`}
           />
           <h2>{t("2. Connect your assistant", "2. 选择编码助手")}</h2>
           <div className="ug-tabs assistant-tabs">

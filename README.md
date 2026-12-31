@@ -6,22 +6,20 @@
 
 ## Using your own library?
 
-[Get started](https://coolqi.github.io/ui-guardian/#setup) · [Project CLI](packages/project-cli/README.md)
+[npm](https://www.npmjs.com/package/ui-guardian) · [Setup guide](https://coolqi.github.io/ui-guardian/#setup) · [CLI reference](packages/project-cli/README.md)
 
-The browser shows examples. To check **your** installed libraries, run the local CLI in a trusted React project with Node 22.14+:
+From a trusted React project with dependencies installed (Node 22.14+ and npm):
 
 ```sh
-npm install -D https://coolqi.github.io/ui-guardian/ui-guardian-0.3.0.tgz
-npx --no-install ui-guardian init --dry-run
-npx --no-install ui-guardian init --assistants codex
-npx --no-install ui-guardian doctor
-npx --no-install ui-guardian search Modal
+npx ui-guardian init
+npx ui-guardian doctor
 ```
 
-The preview lists likely libraries. Use `--libraries @team/ui,antd` with your actual package names to set priority. The optional Codex setup adds a project Skill and MCP server. The playground, benchmarks and repository-level npm run review use the bundled catalog. The project CLI uses your local index.
+Confirm library priority, then choose Codex, Claude Code, Cursor or none. For a project-local version, run `npm install -D ui-guardian@0.3.0` first. Existing editor settings are preserved.
 
+Reopen the project and ask: “Use UI Guardian to plan a weight dialog with 0.25 kg steps. Cite props and source lines. Do not edit files.”
 
-**Project CLI 0.3.0:** Run `npx --no-install ui-guardian init` without flags for an interactive wizard. Choose Codex, Claude Code or Cursor. Use `review --staged` for project-specific JSX candidates, `refresh` to update and `uninstall --dry-run` to preview cleanup. [Guide](docs/onboarding.md) · [Download tarball](https://coolqi.github.io/ui-guardian/ui-guardian-0.3.0.tgz)
+Use `npx ui-guardian review --staged` for read-only JSX review against your project index. The website and repository-level npm run review use the sample catalog instead. [Alternate download](https://coolqi.github.io/ui-guardian/ui-guardian-0.3.0.tgz)
 
 ![Unequal tracks versus the shared Grid](docs/media/overview.png)
 
