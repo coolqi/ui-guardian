@@ -2,7 +2,7 @@
 
 **手写的三列布局，应该换成组件库里的 Grid 吗？** 这个 React 工具在编码前帮助手动选型或为 Agent 提供依据，也能只读审查 Git 变更。
 
-[在线体验](https://ui-guardian.zijikan.bond/) · [English](README.md) · [英文演示视频](https://ui-guardian.zijikan.bond/ui-guardian.mp4) · [为什么有时应该建议保留](docs/grid-review.zh-CN.md) · [Agent Skill](skills/ui-guardian/SKILL.md)
+[在线体验](https://coolqi.github.io/ui-guardian/) · [English](README.md) · [英文演示视频](https://coolqi.github.io/ui-guardian/ui-guardian.mp4) · [为什么有时应该建议保留](docs/grid-review.zh-CN.md) · [Agent Skill](skills/ui-guardian/SKILL.md)
 
 ![不等宽布局与现有 Grid 对照](docs/media/overview.png)
 
@@ -24,7 +24,7 @@ npm run dev
 
 [本机预览](http://127.0.0.1:5173/)
 
-打开[首页对比](https://ui-guardian.zijikan.bond/)。网页回放已保存的模型审查，默认命令不调用模型，所以等宽候选只提示 VERIFY。所有演示使用合成数据。命令帮助：`npm run review -- --help` 和 `npm run guardian -- --help`。
+打开[首页对比](https://coolqi.github.io/ui-guardian/)。网页回放已保存的模型审查，默认命令不调用模型，所以等宽候选只提示 VERIFY。所有演示使用合成数据。命令帮助：`npm run review -- --help` 和 `npm run guardian -- --help`。
 
 ## 工作原理
 
@@ -41,9 +41,9 @@ flowchart LR
 
 能力标签由人工维护，TypeScript 索引核对部分属性，Storybook 提供示例，不负责自动生成知识库。审查不会改动被检查的文件。[自动检查流程](.github/workflows/ci.yml)不依赖模型。
 
-[订单编辑器](https://ui-guardian.zijikan.bond/#editor)展示组件的实际组合。运行 `npm run storybook` 查看[独立组件示例](http://127.0.0.1:6006/)。
+[订单编辑器](https://coolqi.github.io/ui-guardian/#editor)展示组件的实际组合。运行 `npm run storybook` 查看[独立组件示例](http://127.0.0.1:6006/)。
 
-在 [Planner](https://ui-guardian.zijikan.bond/#planner) 输入“称重数量弹窗”，对比优先自建库、仅自建库和仅 Ant Design 的结果。自建 Stepper 只能处理整数，不能凭空增加 step 属性。
+在 [Planner](https://coolqi.github.io/ui-guardian/#planner) 输入“称重数量弹窗”，对比优先自建库、仅自建库和仅 Ant Design 的结果。自建 Stepper 只能处理整数，不能凭空增加 step 属性。
 
 ```sh
 npm run --silent guardian -- search 弹窗
@@ -61,16 +61,16 @@ CLI 和演示页面依靠本地索引和规则运行，无需模型密钥。可�
 
 [实验 01：类型证据、候选追踪和否定反例](docs/learning-lab.md) · 在项目根目录运行 `npm run lab`。
 
-[实验 02：本地语义检索、混合排序与失败样本](docs/retrieval-lab.md) · [交互报告](https://ui-guardian.zijikan.bond/#retrieval)
+[实验 02：本地语义检索、混合排序与失败样本](docs/retrieval-lab.md) · [交互报告](https://coolqi.github.io/ui-guardian/#retrieval)
 
-[实验 03：本地 RAG 生成与 TypeScript 校验](docs/rag-lab.md) · [交互报告](https://ui-guardian.zijikan.bond/#rag) · 实时运行：`npm run rag`。
+[实验 03：本地 RAG 生成与 TypeScript 校验](docs/rag-lab.md) · [交互报告](https://coolqi.github.io/ui-guardian/#rag) · 实时运行：`npm run rag`。
 
-[实验 04：有上限的纠错循环、证据与纯规则对照](docs/agent-loop.md) · [交互轨迹](https://ui-guardian.zijikan.bond/#agent)
+[实验 04：有上限的纠错循环、证据与纯规则对照](docs/agent-loop.md) · [交互轨迹](https://coolqi.github.io/ui-guardian/#agent)
 
-[实验 05：MCP Server 与独立客户端](docs/mcp-lab.md) · [工具调用回放](https://ui-guardian.zijikan.bond/#mcp) · 运行 `npm run mcp:smoke`。
+[实验 05：MCP Server 与独立客户端](docs/mcp-lab.md) · [工具调用回放](https://coolqi.github.io/ui-guardian/#mcp) · 运行 `npm run mcp:smoke`。
 
-[实验 06：Qwen3 自主工具选择与 MCP 执行](docs/tool-calling.md) · [工具轨迹](https://ui-guardian.zijikan.bond/#tools)
+[实验 06：Qwen3 自主工具选择与 MCP 执行](docs/tool-calling.md) · [工具轨迹](https://coolqi.github.io/ui-guardian/#tools)
 
-[实验 07：Git Diff + AST + MCP + AI 复用审查](docs/review-lab.md) · [交互回放](https://ui-guardian.zijikan.bond/#review) · 运行 `npm run review`。
+[实验 07：Git Diff + AST + MCP + AI 复用审查](docs/review-lab.md) · [交互回放](https://coolqi.github.io/ui-guardian/#review) · 运行 `npm run review`。
 
-[实验 08：评测与可观测性](docs/benchmark.md) · [交互看板](https://ui-guardian.zijikan.bond/#bench) · `npm run benchmark` 重新采集。
+[实验 08：评测与可观测性](docs/benchmark.md) · [交互看板](https://coolqi.github.io/ui-guardian/#bench) · `npm run benchmark` 重新采集。

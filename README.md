@@ -2,7 +2,7 @@
 
 **Should you reuse this Grid?** A React component reviewer for coding agents. It checks what a library can actually express before recommending a replacement.
 
-[Live demo](https://ui-guardian.zijikan.bond/) · [中文](README.zh-CN.md) · [Watch the English demo](https://ui-guardian.zijikan.bond/ui-guardian.mp4) · [How the decision works](docs/grid-review.md) · [Agent Skill](skills/ui-guardian/SKILL.md)
+[Live demo](https://coolqi.github.io/ui-guardian/) · [中文](README.zh-CN.md) · [Watch the English demo](https://coolqi.github.io/ui-guardian/ui-guardian.mp4) · [How the decision works](docs/grid-review.md) · [Agent Skill](skills/ui-guardian/SKILL.md)
 
 ![Unequal tracks versus the shared Grid](docs/media/overview.png)
 
@@ -24,7 +24,7 @@ npm run dev
 
 [Local demo](http://127.0.0.1:5173/)
 
-Open the [comparison](https://ui-guardian.zijikan.bond/) and switch layouts. The browser replays a saved model review. The default CLI does not call a model, so compatible candidates stay at VERIFY. The [planner](https://ui-guardian.zijikan.bond/#planner) runs local rules. All examples are synthetic.
+Open the [comparison](https://coolqi.github.io/ui-guardian/) and switch layouts. The browser replays a saved model review. The default CLI does not call a model, so compatible candidates stay at VERIFY. The [planner](https://coolqi.github.io/ui-guardian/#planner) runs local rules. All examples are synthetic.
 
 ## Architecture
 
@@ -43,7 +43,7 @@ The catalog is curated, not generated from Storybook. The TypeScript index verif
 
 ## Explore the reference implementation
 
-[Order editor](https://ui-guardian.zijikan.bond/#editor) · [M1 notes](docs/M1.md) · [Mobile editor](docs/editor-mobile.png). Run `npm run storybook` separately for [component stories](http://127.0.0.1:6006/).
+[Order editor](https://coolqi.github.io/ui-guardian/#editor) · [M1 notes](docs/M1.md) · [Mobile editor](docs/editor-mobile.png). Run `npm run storybook` separately for [component stories](http://127.0.0.1:6006/).
 
 1. Edit the Maple oat latte. Switch to Large and change the quantity. Escape discards your draft.
 2. Change only the size to Large and save. The order goes from $25.50 to $28.50. Two drinks each add $1.50.
@@ -89,28 +89,28 @@ Run `npm run lab` for three reproducible experiments. Use `npm run --silent guar
 
 ## Retrieval lab
 
-[Experiment notes](docs/retrieval-lab.md) · [Saved report](https://ui-guardian.zijikan.bond/#retrieval). Optional Python 3.10+ and local Ollama with qwen3-embedding:0.6b for live runs: `npm run retrieval`. The original planner remains deterministic.
+[Experiment notes](docs/retrieval-lab.md) · [Saved report](https://coolqi.github.io/ui-guardian/#retrieval). Optional Python 3.10+ and local Ollama with qwen3-embedding:0.6b for live runs: `npm run retrieval`. The original planner remains deterministic.
 
 ## Local RAG lab
 
-Run `npm run rag` for the optional local Ollama experiment (Python 3.10+, qwen3-embedding:0.6b and qwen3:4b). [Saved run](https://ui-guardian.zijikan.bond/#rag) · [Walkthrough](docs/rag-lab.md). Schema-constrained proposals are checked against TypeScript declarations; contract validity is not semantic correctness.
+Run `npm run rag` for the optional local Ollama experiment (Python 3.10+, qwen3-embedding:0.6b and qwen3:4b). [Saved run](https://coolqi.github.io/ui-guardian/#rag) · [Walkthrough](docs/rag-lab.md). Schema-constrained proposals are checked against TypeScript declarations; contract validity is not semantic correctness.
 
 ## Bounded repair
 
-[Trace viewer](https://ui-guardian.zijikan.bond/#agent) · [Experiment notes](docs/agent-loop.md). Use `npm run agent:replay -- --rules` offline or `npm run agent:replay` with local Ollama. For a fresh run use `npm run agent -- "Weight in kg · quantity dialog"`. At most two constrained repair calls; only validated prop names can change. No code is executed from a proposal.
+[Trace viewer](https://coolqi.github.io/ui-guardian/#agent) · [Experiment notes](docs/agent-loop.md). Use `npm run agent:replay -- --rules` offline or `npm run agent:replay` with local Ollama. For a fresh run use `npm run agent -- "Weight in kg · quantity dialog"`. At most two constrained repair calls; only validated prop names can change. No code is executed from a proposal.
 
 ## MCP over stdio
 
-Run `npm run mcp:smoke` to discover six read-only tools and exercise five without a model. Add `-- --semantic` to call all six with local Ollama. [Session replay](https://ui-guardian.zijikan.bond/#mcp) · [Configuration and lab](docs/mcp-lab.md). The server is local, uses the bundled catalog, and does not modify editor settings.
+Run `npm run mcp:smoke` to discover six read-only tools and exercise five without a model. Add `-- --semantic` to call all six with local Ollama. [Session replay](https://coolqi.github.io/ui-guardian/#mcp) · [Configuration and lab](docs/mcp-lab.md). The server is local, uses the bundled catalog, and does not modify editor settings.
 
 ## Model-selected tools
 
-[Replay](https://ui-guardian.zijikan.bond/#tools) · [Experiment notes](docs/tool-calling.md). Try `npm run --silent tools -- --native "Confirm dialog"` with local Ollama, or omit --native for schema-constrained tool selection. Both call the local read-only MCP server. Inspect reason and approved, not just the process exit code.
+[Replay](https://coolqi.github.io/ui-guardian/#tools) · [Experiment notes](docs/tool-calling.md). Try `npm run --silent tools -- --native "Confirm dialog"` with local Ollama, or omit --native for schema-constrained tool selection. Both call the local read-only MCP server. Inspect reason and approved, not just the process exit code.
 
 ## Review changed JSX
 
-Run `npm run review` for synthetic examples, or `npm run review -- --repo . --staged` for staged JSX/TSX in a trusted Git repository. Add `--ai` to send short excerpts to local Ollama. No files are modified. [Replay](https://ui-guardian.zijikan.bond/#review) · [Scope and limitations](docs/review-lab.md).
+Run `npm run review` for synthetic examples, or `npm run review -- --repo . --staged` for staged JSX/TSX in a trusted Git repository. Add `--ai` to send short excerpts to local Ollama. No files are modified. [Replay](https://coolqi.github.io/ui-guardian/#review) · [Scope and limitations](docs/review-lab.md).
 
 ## Evaluation dashboard
 
-[Saved benchmark](https://ui-guardian.zijikan.bond/#bench) · [Methodology](docs/benchmark.md). Run `npm run benchmark` with Python, local Ollama and both models installed. The snapshot measures chat usage, first content, latency and stage-specific quality on synthetic fixtures. It is not a production accuracy or pricing claim.
+[Saved benchmark](https://coolqi.github.io/ui-guardian/#bench) · [Methodology](docs/benchmark.md). Run `npm run benchmark` with Python, local Ollama and both models installed. The snapshot measures chat usage, first content, latency and stage-specific quality on synthetic fixtures. It is not a production accuracy or pricing claim.

@@ -11,4 +11,3 @@ __pycache__/
 evaluations/bench/*.local.json*
 
 release/
-.wrangler/
