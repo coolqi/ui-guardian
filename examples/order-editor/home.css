@@ -187,3 +187,60 @@
 .ug-preview.library {
   display: block;
 }
+.ug-setup article {
+  padding: 10px clamp(14px, 3vw, 32px) 30px;
+}
+.ug-setup article h2 {
+  font-size: 21px;
+  margin-top: 22px;
+}
+.setup-code {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #242137;
+  padding: 16px;
+  border-radius: 10px;
+}
+.ug-setup .setup-code code {
+  color: #f6f4ff;
+  white-space: pre-wrap;
+  margin: 0;
+  line-height: 1.9;
+  flex: 1;
+  min-width: 0;
+}
+.setup-code button,
+.ug-lang {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #ede9ff;
+  color: #5132c4;
+  font: 600 13px system-ui;
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  padding: 7px 10px;
+}
+.ug-lang {
+  margin-left: auto;
+}
+@media (max-width: 1060px) {
+  .ug-nav nav {
+    gap: 10px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 520px) {
+  .setup-code {
+    flex-direction: column;
+  }
+  .ug-setup .ug-tabs {
+    padding: 10px;
+    gap: 2px;
+  }
+  .ug-setup .ug-tabs button {
+    font-size: 12px;
+  }
+}

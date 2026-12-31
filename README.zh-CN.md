@@ -4,6 +4,21 @@
 
 [在线体验](https://coolqi.github.io/ui-guardian/) · [English](README.md) · [英文演示视频](https://coolqi.github.io/ui-guardian/ui-guardian.mp4) · [为什么有时应该建议保留](docs/grid-review.zh-CN.md) · [Agent Skill](skills/ui-guardian/SKILL.md)
 
+## 我想在自己的项目里用
+
+[三步接入](https://coolqi.github.io/ui-guardian/#setup) · [原理与练习](docs/project-cli.md)
+
+网页只演示内置组件。要查你自己的组件库，在已安装依赖的可信 React 项目根目录执行（Node 22.14+）：
+
+```sh
+npm install -D https://coolqi.github.io/ui-guardian/ui-guardian-project-cli-0.2.0.tgz
+npx --no-install ui-guardian init --dry-run
+npx --no-install ui-guardian init --codex
+npx --no-install ui-guardian search Modal
+```
+
+第二步只预览，核对识别结果之后再初始化。如果没识别到，改用 `--libraries @team/ui,antd` 指定真实包名和顺序。重新打开受信任的项目，告诉 Codex：「请使用 $ui-guardian 规划称重弹窗，步长 0.25 kg。给出组件和属性依据，先别改代码。」已有配置不会被覆盖。下方示例、评测和 Git 审查仍使用固定演示库。
+
 ![不等宽布局与现有 Grid 对照](docs/media/overview.png)
 
 | 布局 | 结论 | 原因 |

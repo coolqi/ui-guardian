@@ -32,7 +32,11 @@
     "review": "node --experimental-strip-types packages/reviewer/run.ts",
     "benchmark": "node --experimental-strip-types evaluations/bench/collect.ts && npm run benchmark:report",
     "benchmark:report": "node --experimental-strip-types evaluations/bench/report.ts",
-    "build:demo": "npm run build && node -e \"require('fs').copyFileSync('docs/media/ui-guardian.mp4','dist/ui-guardian.mp4')\""
+    "build:demo": "npm run build && node -e \"require('fs').copyFileSync('docs/media/ui-guardian.mp4','dist/ui-guardian.mp4')\" && npm run project:pack",
+    "project:build": "npm run build -w @ui-guardian/project-cli",
+    "project": "node packages/project-cli/dist/cli.js",
+    "project:pack": "npm pack -w @ui-guardian/project-cli --pack-destination dist",
+    "pretest": "npm run project:build"
   },
   "devDependencies": {
     "@storybook/react-vite": "10.6.11",

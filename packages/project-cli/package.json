@@ -1,0 +1,25 @@
+{
+  "name": "@ui-guardian/project-cli",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Build a local React component index and use it from a CLI, agent skill or read-only MCP server.",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "bin": {
+    "ui-guardian": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "typescript": "5.9.3",
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "zod": "4.6.7"
+  }
+}

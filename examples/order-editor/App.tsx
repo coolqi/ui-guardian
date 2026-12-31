@@ -1,3 +1,4 @@
+import { Setup } from "./Setup";
 import { Grid } from "@ui-guardian/demo-ui";
 import { Bench } from "./Bench";
 import { ReviewLab } from "./ReviewLab";
@@ -16,6 +17,7 @@ import "./home.css";
 
 const pages = {
   home: ["Overview", Home],
+  setup: ["Get started", Setup],
   planner: ["Planner", Planner],
   review: ["Review", ReviewLab],
   bench: ["Benchmarks", Bench],
@@ -58,7 +60,7 @@ export function App() {
           </a>
           <nav>
             {Object.entries(pages)
-              .slice(0, 5)
+              .slice(0, 6)
               .map(([key, [label]]) => (
                 <a
                   key={key}
@@ -70,14 +72,14 @@ export function App() {
               ))}
             <select
               aria-label="Engineering labs"
-              value={Object.keys(pages).slice(5).includes(page) ? page : ""}
+              value={Object.keys(pages).slice(6).includes(page) ? page : ""}
               onChange={(e) => (location.hash = e.target.value)}
             >
               <option value="" disabled>
                 Labs
               </option>
               {Object.entries(pages)
-                .slice(5)
+                .slice(6)
                 .map(([key, [label]]) => (
                   <option key={key} value={key}>
                     {label}
@@ -172,10 +174,10 @@ function Home() {
         </div>
       </section>
       <div className="ug-actions">
-        <a href="#planner">
-          Plan a component <ArrowRight size={17} />
+        <a href="#setup">
+          Use in your project <ArrowRight size={17} />
         </a>
-        <a href="#bench">Explore benchmarks</a>
+        <a href="#planner">Try the demo planner</a>
       </div>
     </div>
   );

@@ -4,6 +4,21 @@
 
 [Live demo](https://coolqi.github.io/ui-guardian/) · [中文](README.zh-CN.md) · [Watch the English demo](https://coolqi.github.io/ui-guardian/ui-guardian.mp4) · [How the decision works](docs/grid-review.md) · [Agent Skill](skills/ui-guardian/SKILL.md)
 
+## Using your own library?
+
+[Get started](https://coolqi.github.io/ui-guardian/#setup) · [Project CLI](packages/project-cli/README.md)
+
+The browser shows examples. To check **your** installed libraries, run the local CLI in a trusted React project with Node 22.14+:
+
+```sh
+npm install -D https://coolqi.github.io/ui-guardian/ui-guardian-project-cli-0.2.0.tgz
+npx --no-install ui-guardian init --dry-run
+npx --no-install ui-guardian init --codex
+npx --no-install ui-guardian search Modal
+```
+
+The preview lists likely libraries. Use `--libraries @team/ui,antd` with your actual package names to set priority. The optional Codex setup adds a project Skill and MCP server. The playground, benchmarks and JSX review below still use the bundled catalog.
+
 ![Unequal tracks versus the shared Grid](docs/media/overview.png)
 
 | JSX layout | Review | Why |
