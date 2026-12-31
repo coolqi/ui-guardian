@@ -1,0 +1,623 @@
+[
+  {
+    "id": "demo:Modal",
+    "library": "demo",
+    "component": "Modal",
+    "name": "@ui-guardian/demo-ui",
+    "version": "0.1.0",
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "evidence": "packages/demo-ui/src/index.tsx:187"
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "required": true,
+        "evidence": "packages/demo-ui/src/index.tsx:188"
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true,
+        "evidence": "packages/demo-ui/src/index.tsx:189"
+      },
+      {
+        "name": "onConfirm",
+        "type": "() => void",
+        "required": true,
+        "evidence": "packages/demo-ui/src/index.tsx:191"
+      },
+      {
+        "name": "onCancel",
+        "type": "() => void",
+        "required": true,
+        "evidence": "packages/demo-ui/src/index.tsx:190"
+      },
+      {
+        "name": "danger",
+        "type": "boolean | undefined",
+        "required": false,
+        "evidence": "packages/demo-ui/src/index.tsx:194"
+      },
+      {
+        "name": "confirmText",
+        "type": "string | undefined",
+        "required": false,
+        "evidence": "packages/demo-ui/src/index.tsx:193"
+      },
+      {
+        "name": "cancelText",
+        "type": "string | undefined",
+        "required": false,
+        "evidence": "packages/demo-ui/src/index.tsx:192"
+      }
+    ]
+  },
+  {
+    "id": "demo:Button",
+    "library": "demo",
+    "component": "Button",
+    "name": "@ui-guardian/demo-ui",
+    "version": "0.1.0",
+    "props": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": false,
+        "evidence": "node_modules/@types/react/index.d.ts:2361"
+      },
+      {
+        "name": "tone",
+        "type": "\"primary\" | \"outline\" | \"text\" | \"danger\" | undefined",
+        "required": false,
+        "evidence": "packages/demo-ui/src/index.tsx:60"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean | undefined",
+        "required": false,
+        "evidence": "node_modules/@types/react/index.d.ts:3147"
+      },
+      {
+        "name": "type",
+        "type": "\"submit\" | \"reset\" | \"button\" | undefined",
+        "required": false,
+        "evidence": "node_modules/@types/react/index.d.ts:3161"
+      },
+      {
+        "name": "onClick",
+        "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+        "required": false,
+        "evidence": "node_modules/@types/react/index.d.ts:2469"
+      }
+    ]
+  },
+  {
+    "id": "demo:Stepper",
+    "library": "demo",
+    "component": "Stepper",
+    "name": "@ui-guardian/demo-ui",
+    "version": "0.1.0",
+    "props": [
+      {
+        "name": "value",
+        "type": "number",
+        "required": true,
+        "evidence": "packages/demo-ui/src/index.tsx:86"
+      },
+      {
+        "name": "min",
+        "type": "number | undefined",
+        "required": false,
+        "evidence": "packages/demo-ui/src/index.tsx:88"
+      },
+      {
+        "name": "max",
+        "type": "number | undefined",
+        "required": false,
+        "evidence": "packages/demo-ui/src/index.tsx:89"
+      },
+      {
+        "name": "label",
+        "type": "string | undefined",
+        "required": false,
+        "evidence": "packages/demo-ui/src/index.tsx:90"
+      },
+      {
+        "name": "onChange",
+        "type": "(next: number) => void",
+        "required": true,
+        "evidence": "packages/demo-ui/src/index.tsx:87"
+      }
+    ]
+  },
+  {
+    "id": "demo:ChoiceGroup",
+    "library": "demo",
+    "component": "ChoiceGroup",
+    "name": "@ui-guardian/demo-ui",
+    "version": "0.1.0",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "evidence": "packages/demo-ui/src/index.tsx:120"
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "required": true,
+        "evidence": "packages/demo-ui/src/index.tsx:126"
+      },
+      {
+        "name": "options",
+        "type": "readonly string[]",
+        "required": true,
+        "evidence": "packages/demo-ui/src/index.tsx:120"
+      },
+      {
+        "name": "onChange",
+        "type": "(next: string) => void",
+        "required": true,
+        "evidence": "packages/demo-ui/src/index.tsx:126"
+      }
+    ]
+  },
+  {
+    "id": "demo:MultiChoice",
+    "library": "demo",
+    "component": "MultiChoice",
+    "name": "@ui-guardian/demo-ui",
+    "version": "0.1.0",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "evidence": "packages/demo-ui/src/index.tsx:120"
+      },
+      {
+        "name": "value",
+        "type": "readonly string[]",
+        "required": true,
+        "evidence": "packages/demo-ui/src/index.tsx:152"
+      },
+      {
+        "name": "options",
+        "type": "readonly string[]",
+        "required": true,
+        "evidence": "packages/demo-ui/src/index.tsx:120"
+      },
+      {
+        "name": "onChange",
+        "type": "(next: string[]) => void",
+        "required": true,
+        "evidence": "packages/demo-ui/src/index.tsx:152"
+      }
+    ]
+  },
+  {
+    "id": "demo:Flex",
+    "library": "demo",
+    "component": "Flex",
+    "name": "@ui-guardian/demo-ui",
+    "version": "0.1.0",
+    "props": [
+      {
+        "name": "align",
+        "type": "\"start\" | \"center\" | \"end\" | \"stretch\" | undefined",
+        "required": false,
+        "evidence": "packages/demo-ui/src/index.tsx:18"
+      },
+      {
+        "name": "justify",
+        "type": "\"start\" | \"center\" | \"end\" | \"space-between\" | undefined",
+        "required": false,
+        "evidence": "packages/demo-ui/src/index.tsx:19"
+      },
+      {
+        "name": "gap",
+        "type": "number | undefined",
+        "required": false,
+        "evidence": "packages/demo-ui/src/index.tsx:8"
+      },
+      {
+        "name": "vertical",
+        "type": "boolean | undefined",
+        "required": false,
+        "evidence": "packages/demo-ui/src/index.tsx:17"
+      },
+      {
+        "name": "wrap",
+        "type": "boolean | undefined",
+        "required": false,
+        "evidence": "packages/demo-ui/src/index.tsx:20"
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true,
+        "evidence": "packages/demo-ui/src/index.tsx:8"
+      }
+    ]
+  },
+  {
+    "id": "demo:Grid",
+    "library": "demo",
+    "component": "Grid",
+    "name": "@ui-guardian/demo-ui",
+    "version": "0.1.0",
+    "props": [
+      {
+        "name": "columns",
+        "type": "number | undefined",
+        "required": false,
+        "evidence": "packages/demo-ui/src/index.tsx:41"
+      },
+      {
+        "name": "gap",
+        "type": "number | undefined",
+        "required": false,
+        "evidence": "packages/demo-ui/src/index.tsx:8"
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true,
+        "evidence": "packages/demo-ui/src/index.tsx:8"
+      }
+    ]
+  },
+  {
+    "id": "demo:Label",
+    "library": "demo",
+    "component": "Label",
+    "name": "@ui-guardian/demo-ui",
+    "version": "0.1.0",
+    "props": [
+      {
+        "name": "tone",
+        "type": "\"default\" | \"muted\" | \"accent\" | undefined",
+        "required": false,
+        "evidence": "packages/demo-ui/src/index.tsx:75"
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true,
+        "evidence": "packages/demo-ui/src/index.tsx:74"
+      }
+    ]
+  },
+  {
+    "id": "antd:Modal",
+    "library": "antd",
+    "component": "Modal",
+    "name": "antd",
+    "version": "6.7.5",
+    "props": [
+      {
+        "name": "open",
+        "type": "boolean | undefined",
+        "required": false,
+        "evidence": "node_modules/antd/es/modal/interface.d.ts:48"
+      },
+      {
+        "name": "title",
+        "type": "React.ReactNode",
+        "required": false,
+        "evidence": "node_modules/antd/es/modal/interface.d.ts:52"
+      },
+      {
+        "name": "onOk",
+        "type": "((e: React.MouseEvent<HTMLButtonElement>) => void) | undefined",
+        "required": false,
+        "evidence": "node_modules/antd/es/modal/interface.d.ts:54"
+      },
+      {
+        "name": "onCancel",
+        "type": "((e: React.MouseEvent<HTMLButtonElement> | React.KeyboardEvent<HTMLElement>) => void) | undefined",
+        "required": false,
+        "evidence": "node_modules/antd/es/modal/interface.d.ts:56"
+      },
+      {
+        "name": "okText",
+        "type": "React.ReactNode",
+        "required": false,
+        "evidence": "node_modules/antd/es/modal/interface.d.ts:65"
+      },
+      {
+        "name": "cancelText",
+        "type": "React.ReactNode",
+        "required": false,
+        "evidence": "node_modules/antd/es/modal/interface.d.ts:69"
+      },
+      {
+        "name": "footer",
+        "type": "React.ReactNode | ((originNode: React.ReactNode, extra: { OkBtn: React.FC; CancelBtn: React.FC; }) => React.ReactNode)",
+        "required": false,
+        "evidence": "node_modules/antd/es/modal/interface.d.ts:35"
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "required": false,
+        "evidence": "node_modules/antd/es/modal/interface.d.ts:106"
+      }
+    ]
+  },
+  {
+    "id": "antd:Button",
+    "library": "antd",
+    "component": "Button",
+    "name": "antd",
+    "version": "6.7.5",
+    "props": [
+      {
+        "name": "type",
+        "type": "\"primary\" | \"text\" | \"default\" | \"link\" | \"dashed\" | undefined",
+        "required": false,
+        "evidence": "node_modules/antd/es/button/Button.d.ts:21"
+      },
+      {
+        "name": "htmlType",
+        "type": "\"submit\" | \"reset\" | \"button\" | undefined",
+        "required": false,
+        "evidence": "node_modules/antd/es/button/Button.d.ts:51"
+      },
+      {
+        "name": "danger",
+        "type": "boolean | undefined",
+        "required": false,
+        "evidence": "node_modules/antd/es/button/Button.d.ts:39"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean | undefined",
+        "required": false,
+        "evidence": "node_modules/antd/es/button/Button.d.ts:30"
+      },
+      {
+        "name": "onClick",
+        "type": "MouseEventHandler<HTMLElement> | undefined",
+        "required": false,
+        "evidence": "node_modules/@types/react/index.d.ts:2469"
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "required": false,
+        "evidence": "node_modules/antd/es/button/Button.d.ts:41"
+      }
+    ]
+  },
+  {
+    "id": "antd:InputNumber",
+    "library": "antd",
+    "component": "InputNumber",
+    "name": "antd",
+    "version": "6.7.5",
+    "props": [
+      {
+        "name": "value",
+        "type": "number | null | undefined",
+        "required": false,
+        "evidence": "node_modules/@rc-component/input-number/es/InputNumber.d.ts:18"
+      },
+      {
+        "name": "min",
+        "type": "number | undefined",
+        "required": false,
+        "evidence": "node_modules/@rc-component/input-number/es/InputNumber.d.ts:22"
+      },
+      {
+        "name": "max",
+        "type": "number | undefined",
+        "required": false,
+        "evidence": "node_modules/@rc-component/input-number/es/InputNumber.d.ts:23"
+      },
+      {
+        "name": "step",
+        "type": "ValueType | undefined",
+        "required": false,
+        "evidence": "node_modules/@rc-component/input-number/es/InputNumber.d.ts:24"
+      },
+      {
+        "name": "precision",
+        "type": "number | undefined",
+        "required": false,
+        "evidence": "node_modules/@rc-component/input-number/es/InputNumber.d.ts:44"
+      },
+      {
+        "name": "onChange",
+        "type": "((value: number | null) => void) | undefined",
+        "required": false,
+        "evidence": "node_modules/@rc-component/input-number/es/InputNumber.d.ts:48"
+      }
+    ]
+  },
+  {
+    "id": "antd:Radio.Group",
+    "library": "antd",
+    "component": "Radio.Group",
+    "name": "antd",
+    "version": "6.7.5",
+    "props": [
+      {
+        "name": "value",
+        "type": "any",
+        "required": false,
+        "evidence": "node_modules/antd/es/radio/interface.d.ts:27"
+      },
+      {
+        "name": "options",
+        "type": "(string | number | CheckboxOptionType<any>)[] | undefined",
+        "required": false,
+        "evidence": "node_modules/antd/es/checkbox/Group.d.ts:21"
+      },
+      {
+        "name": "onChange",
+        "type": "((e: RadioChangeEvent) => void) | undefined",
+        "required": false,
+        "evidence": "node_modules/antd/es/radio/interface.d.ts:28"
+      }
+    ]
+  },
+  {
+    "id": "antd:Checkbox.Group",
+    "library": "antd",
+    "component": "Checkbox.Group",
+    "name": "antd",
+    "version": "6.7.5",
+    "props": [
+      {
+        "name": "value",
+        "type": "unknown[] | undefined",
+        "required": false,
+        "evidence": "node_modules/antd/es/checkbox/Group.d.ts:43"
+      },
+      {
+        "name": "options",
+        "type": "(string | number | CheckboxOptionType<unknown>)[] | undefined",
+        "required": false,
+        "evidence": "node_modules/antd/es/checkbox/Group.d.ts:21"
+      },
+      {
+        "name": "onChange",
+        "type": "((checkedValue: unknown[]) => void) | undefined",
+        "required": false,
+        "evidence": "node_modules/antd/es/checkbox/Group.d.ts:44"
+      }
+    ]
+  },
+  {
+    "id": "antd:Flex",
+    "library": "antd",
+    "component": "Flex",
+    "name": "antd",
+    "version": "6.7.5",
+    "props": [
+      {
+        "name": "align",
+        "type": "import(\"csstype/index\").Property.AlignItems | undefined",
+        "required": false,
+        "evidence": "node_modules/antd/es/flex/interface.d.ts:12"
+      },
+      {
+        "name": "justify",
+        "type": "import(\"csstype/index\").Property.JustifyContent | undefined",
+        "required": false,
+        "evidence": "node_modules/antd/es/flex/interface.d.ts:11"
+      },
+      {
+        "name": "gap",
+        "type": "LiteralUnion<SizeType, import(\"csstype/index\").Property.Gap<string | number> | undefined>",
+        "required": false,
+        "evidence": "node_modules/antd/es/flex/interface.d.ts:14"
+      },
+      {
+        "name": "vertical",
+        "type": "boolean | undefined",
+        "required": false,
+        "evidence": "node_modules/antd/es/flex/interface.d.ts:8"
+      },
+      {
+        "name": "wrap",
+        "type": "boolean | import(\"csstype/index\").Property.FlexWrap | undefined",
+        "required": false,
+        "evidence": "node_modules/antd/es/flex/interface.d.ts:10"
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": false,
+        "evidence": "node_modules/@types/react/index.d.ts:2361"
+      }
+    ]
+  },
+  {
+    "id": "antd:Row",
+    "library": "antd",
+    "component": "Row",
+    "name": "antd",
+    "version": "6.7.5",
+    "props": [
+      {
+        "name": "gutter",
+        "type": "Gutter | [Gutter, Gutter]",
+        "required": false,
+        "evidence": "node_modules/antd/es/grid/row.d.ts:12"
+      },
+      {
+        "name": "justify",
+        "type": "\"start\" | \"center\" | \"end\" | \"space-between\" | \"space-around\" | \"space-evenly\" | ResponsiveJustify | undefined",
+        "required": false,
+        "evidence": "node_modules/antd/es/grid/row.d.ts:14"
+      },
+      {
+        "name": "align",
+        "type": "\"stretch\" | \"middle\" | \"bottom\" | \"top\" | ResponsiveAligns | undefined",
+        "required": false,
+        "evidence": "node_modules/antd/es/grid/row.d.ts:13"
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": false,
+        "evidence": "node_modules/@types/react/index.d.ts:2361"
+      }
+    ]
+  },
+  {
+    "id": "antd:Col",
+    "library": "antd",
+    "component": "Col",
+    "name": "antd",
+    "version": "6.7.5",
+    "props": [
+      {
+        "name": "span",
+        "type": "ColSpanType | undefined",
+        "required": false,
+        "evidence": "node_modules/antd/es/grid/col.d.ts:16"
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": false,
+        "evidence": "node_modules/@types/react/index.d.ts:2361"
+      }
+    ]
+  },
+  {
+    "id": "antd:Typography.Text",
+    "library": "antd",
+    "component": "Typography.Text",
+    "name": "antd",
+    "version": "6.7.5",
+    "props": [
+      {
+        "name": "type",
+        "type": "BaseType | undefined",
+        "required": false,
+        "evidence": "node_modules/antd/es/typography/Base/index.d.ts:88"
+      },
+      {
+        "name": "strong",
+        "type": "boolean | undefined",
+        "required": false,
+        "evidence": "node_modules/antd/es/typography/Base/index.d.ts:96"
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "required": false,
+        "evidence": "node_modules/antd/es/typography/Base/index.d.ts:31"
+      }
+    ]
+  }
+]

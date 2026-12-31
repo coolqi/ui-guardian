@@ -1,0 +1,11 @@
+{
+  "dialog": "Blocking overlay for decisions, with dismiss and submit actions. 覆盖当前页面，请用户确认或取消，关闭后回到原界面。",
+  "toolbar": "Arrange controls on one horizontal or vertical axis with spacing, wrapping and alignment. 沿一条轴排列元素，可两端对齐，设置间隔和换行。",
+  "matrix": "Repeated cells with consistent tracks in rows and columns. 多行多列的规则布局，每格尺寸一致，适用于商品卡片和数字键盘。",
+  "action": "Clickable control triggers a command, supports disabled state and variants. 点击执行提交、删除或其他操作，支持禁用和强调样式。",
+  "text": "Display a short piece of read-only wording, muted helper copy or emphasized inline information. 展示只读文字、弱化说明、强调行内信息。",
+  "quantity": "Increment or decrement an integer count by one within bounds. 按加减键调整整件商品的购买份数，有最小值和上限。",
+  "decimal": "Numeric editor with fractional increments and precision for measured goods. 可输入带小数的重量或金额，允许设置精度和非整数步进。",
+  "single": "Mutually exclusive alternatives: picking a new value replaces the previous selection. 在多个选项里只能保留一项，如杯型、口味、配送方式。",
+  "multiple": "Independent options that can be checked and unchecked together. 可以同时勾选多个配料或偏好，取消其中一个不影响其他选项。"
+}

@@ -1,0 +1,432 @@
+{
+  "generatedAt": "2026-12-31T06:24:42.842Z",
+  "model": "qwen3:4b",
+  "embedding": "qwen3-embedding:0.6b",
+  "stats": {
+    "requests": 17,
+    "failed": 0,
+    "input": 9093,
+    "output": 1867,
+    "firstN": 17,
+    "firstP50": 599,
+    "firstP95": 3495,
+    "p50": 3876,
+    "p95": 7354
+  },
+  "stages": [
+    {
+      "name": "retrieval",
+      "elapsed": 2017,
+      "calls": [],
+      "stats": {
+        "requests": 0,
+        "failed": 0,
+        "input": 0,
+        "output": 0,
+        "firstN": 0,
+        "firstP50": null,
+        "firstP95": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "name": "rag",
+      "elapsed": 36189,
+      "calls": [
+        {
+          "ms": 4724,
+          "firstMs": 2797,
+          "input": 231,
+          "output": 84,
+          "status": "OK"
+        },
+        {
+          "ms": 7247,
+          "firstMs": 935,
+          "input": 518,
+          "output": 272,
+          "status": "OK"
+        },
+        {
+          "ms": 4083,
+          "firstMs": 537,
+          "input": 333,
+          "output": 154,
+          "status": "OK"
+        },
+        {
+          "ms": 5144,
+          "firstMs": 653,
+          "input": 378,
+          "output": 194,
+          "status": "OK"
+        },
+        {
+          "ms": 7354,
+          "firstMs": 599,
+          "input": 367,
+          "output": 188,
+          "status": "OK"
+        },
+        {
+          "ms": 5838,
+          "firstMs": 661,
+          "input": 342,
+          "output": 187,
+          "status": "OK"
+        }
+      ],
+      "stats": {
+        "requests": 6,
+        "failed": 0,
+        "input": 2169,
+        "output": 1079,
+        "firstN": 6,
+        "firstP50": 653,
+        "firstP95": 2797,
+        "p50": 5144,
+        "p95": 7354
+      }
+    },
+    {
+      "name": "rules",
+      "elapsed": 3137,
+      "calls": [],
+      "stats": {
+        "requests": 0,
+        "failed": 0,
+        "input": 0,
+        "output": 0,
+        "firstN": 0,
+        "firstP50": null,
+        "firstP95": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "name": "repair",
+      "elapsed": 3495,
+      "calls": [
+        {
+          "ms": 1992,
+          "firstMs": 1596,
+          "input": 110,
+          "output": 16,
+          "status": "OK"
+        }
+      ],
+      "stats": {
+        "requests": 1,
+        "failed": 0,
+        "input": 110,
+        "output": 16,
+        "firstN": 1,
+        "firstP50": 1596,
+        "firstP95": 1596,
+        "p50": 1992,
+        "p95": 1992
+      }
+    },
+    {
+      "name": "tools",
+      "elapsed": 21426,
+      "calls": [
+        {
+          "ms": 4705,
+          "firstMs": 3495,
+          "input": 947,
+          "output": 48,
+          "status": "OK"
+        },
+        {
+          "ms": 3876,
+          "firstMs": 507,
+          "input": 1112,
+          "output": 128,
+          "status": "OK"
+        },
+        {
+          "ms": 1660,
+          "firstMs": 176,
+          "input": 954,
+          "output": 55,
+          "status": "OK"
+        },
+        {
+          "ms": 6240,
+          "firstMs": 782,
+          "input": 1223,
+          "output": 198,
+          "status": "OK"
+        },
+        {
+          "ms": 1534,
+          "firstMs": 164,
+          "input": 947,
+          "output": 48,
+          "status": "OK"
+        },
+        {
+          "ms": 1661,
+          "firstMs": 288,
+          "input": 1019,
+          "output": 48,
+          "status": "OK"
+        }
+      ],
+      "stats": {
+        "requests": 6,
+        "failed": 0,
+        "input": 6202,
+        "output": 525,
+        "firstN": 6,
+        "firstP50": 288,
+        "firstP95": 3495,
+        "p50": 1661,
+        "p95": 6240
+      }
+    },
+    {
+      "name": "review",
+      "elapsed": 12351,
+      "calls": [
+        {
+          "ms": 3604,
+          "firstMs": 1668,
+          "input": 172,
+          "output": 73,
+          "status": "OK"
+        },
+        {
+          "ms": 2271,
+          "firstMs": 381,
+          "input": 147,
+          "output": 70,
+          "status": "OK"
+        },
+        {
+          "ms": 1812,
+          "firstMs": 262,
+          "input": 147,
+          "output": 57,
+          "status": "OK"
+        },
+        {
+          "ms": 1425,
+          "firstMs": 181,
+          "input": 146,
+          "output": 47,
+          "status": "OK"
+        }
+      ],
+      "stats": {
+        "requests": 4,
+        "failed": 0,
+        "input": 612,
+        "output": 247,
+        "firstN": 4,
+        "firstP50": 262,
+        "firstP95": 1668,
+        "p50": 1812,
+        "p95": 3604
+      }
+    }
+  ],
+  "retrieval": {
+    "keyword": {
+      "n": 27,
+      "top1": 9,
+      "top3": 10,
+      "mrr3": 0.352
+    },
+    "vector": {
+      "n": 27,
+      "top1": 22,
+      "top3": 27,
+      "mrr3": 0.907
+    },
+    "hybrid": {
+      "n": 27,
+      "top1": 26,
+      "top3": 27,
+      "mrr3": 0.981
+    },
+    "rerank": {
+      "n": 27,
+      "top1": 22,
+      "top3": 27,
+      "mrr3": 0.907
+    }
+  },
+  "guards": {
+    "verify": 4,
+    "n": 4
+  },
+  "rag": {
+    "generated": 6,
+    "passed": 2,
+    "undeclared": 1,
+    "rows": [
+      {
+        "query": "确认弹窗，支持取消和确认",
+        "generated": true,
+        "status": "CONTRACT_OK",
+        "issues": []
+      },
+      {
+        "query": "商品规格和加料弹窗，数量和底部操作栏",
+        "generated": true,
+        "status": "CONTRACT_OK",
+        "issues": []
+      },
+      {
+        "query": "称重数量弹窗，允许每次增加 0.25 kg",
+        "generated": true,
+        "status": "REJECTED",
+        "issues": [
+          "UNDECLARED_PROP: demo:Modal.on:Cancel",
+          "MISSING_REQUIRED: demo:Modal.onCancel"
+        ]
+      },
+      {
+        "query": "散装咖啡豆每次加 0.25 磅",
+        "generated": true,
+        "status": "VERIFY",
+        "issues": [
+          "SEMANTIC_ONLY",
+          "UNCONFIRMED_INTENT"
+        ]
+      },
+      {
+        "query": "Choosing pickup should automatically deselect delivery",
+        "generated": true,
+        "status": "VERIFY",
+        "issues": [
+          "SEMANTIC_ONLY",
+          "UNCONFIRMED_INTENT"
+        ]
+      },
+      {
+        "query": "只要整数数量，不要小数",
+        "generated": false,
+        "status": "VERIFY",
+        "issues": [
+          "ABSTAINED",
+          "NEGATED_CONSTRAINT"
+        ]
+      },
+      {
+        "query": "地图选点",
+        "generated": true,
+        "status": "VERIFY",
+        "issues": [
+          "SEMANTIC_ONLY",
+          "UNCONFIRMED_INTENT"
+        ]
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "query": "确认弹窗，支持取消和确认",
+      "stop": "CONTRACT_OK",
+      "tools": [
+        "plan_component_reuse",
+        "validate_proposal"
+      ]
+    },
+    {
+      "query": "称重数量弹窗，允许每次增加 0.25 kg",
+      "stop": "CONTRACT_OK",
+      "tools": [
+        "plan_component_reuse",
+        "validate_proposal"
+      ]
+    },
+    {
+      "query": "只要整数数量，不要小数",
+      "stop": "REPEATED_CALL",
+      "tools": [
+        "plan_component_reuse"
+      ]
+    }
+  ],
+  "repairsSummary": [
+    {
+      "eligible": 1,
+      "corrected": 1,
+      "review": 4
+    },
+    {
+      "eligible": 1,
+      "corrected": 1,
+      "review": 4
+    }
+  ],
+  "review": {
+    "rows": [
+      {
+        "file": "Confirm.tsx",
+        "expected": true,
+        "predicted": true,
+        "signal": true,
+        "verdict": "REUSE"
+      },
+      {
+        "file": "Actions.tsx",
+        "expected": true,
+        "predicted": true,
+        "signal": true,
+        "verdict": "REUSE"
+      },
+      {
+        "file": "Options.tsx",
+        "expected": true,
+        "predicted": true,
+        "signal": true,
+        "verdict": "REUSE"
+      },
+      {
+        "file": "CustomTracks.tsx",
+        "expected": false,
+        "predicted": false,
+        "signal": true,
+        "verdict": "KEEP"
+      },
+      {
+        "file": "OrderEditor.tsx",
+        "expected": false,
+        "predicted": false,
+        "signal": false,
+        "verdict": "NO SIGNAL"
+      },
+      {
+        "file": "Existing.tsx",
+        "expected": false,
+        "predicted": false,
+        "signal": false,
+        "verdict": "NO SIGNAL"
+      }
+    ],
+    "scan": {
+      "tp": 3,
+      "tn": 2,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.75,
+      "recall": 1,
+      "fpr": 0.3333333333333333
+    },
+    "guarded": {
+      "tp": 3,
+      "tn": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "fpr": 0
+    }
+  }
+}

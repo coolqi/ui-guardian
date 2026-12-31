@@ -1,0 +1,79 @@
+{
+  "query": "商品规格和加料弹窗，数量和底部操作栏",
+  "mode": "mixed",
+  "scope": "Keyword candidates only. Review unmatched constraints before coding.",
+  "decisions": [
+    {
+      "intent": "dialog",
+      "decision": "REUSE",
+      "ids": [
+        "demo:Modal"
+      ],
+      "reason": "Reuse built-in confirmation actions. Do not implement an overlay.",
+      "evidence": [
+        "packages/demo-ui/src/index.tsx:187",
+        "packages/demo-ui/src/index.tsx:188",
+        "packages/demo-ui/src/index.tsx:189",
+        "packages/demo-ui/src/index.tsx:191",
+        "packages/demo-ui/src/index.tsx:190",
+        "packages/demo-ui/src/index.tsx:194",
+        "packages/demo-ui/src/index.tsx:193",
+        "packages/demo-ui/src/index.tsx:192"
+      ]
+    },
+    {
+      "intent": "toolbar",
+      "decision": "REUSE",
+      "ids": [
+        "demo:Flex"
+      ],
+      "reason": "Use one-dimensional alignment and spacing for the action bar.",
+      "evidence": [
+        "packages/demo-ui/src/index.tsx:18",
+        "packages/demo-ui/src/index.tsx:19",
+        "packages/demo-ui/src/index.tsx:8",
+        "packages/demo-ui/src/index.tsx:17",
+        "packages/demo-ui/src/index.tsx:20"
+      ]
+    },
+    {
+      "intent": "quantity",
+      "decision": "REUSE",
+      "ids": [
+        "demo:Stepper"
+      ],
+      "reason": "Whole units only; enforce bounds in the consumer.",
+      "evidence": [
+        "packages/demo-ui/src/index.tsx:86",
+        "packages/demo-ui/src/index.tsx:88",
+        "packages/demo-ui/src/index.tsx:89",
+        "packages/demo-ui/src/index.tsx:90",
+        "packages/demo-ui/src/index.tsx:87"
+      ]
+    },
+    {
+      "intent": "single",
+      "decision": "REUSE",
+      "ids": [
+        "demo:ChoiceGroup"
+      ],
+      "reason": "Select one option. Check the callback type before binding state.",
+      "evidence": [
+        "packages/demo-ui/src/index.tsx:120",
+        "packages/demo-ui/src/index.tsx:126"
+      ]
+    },
+    {
+      "intent": "multiple",
+      "decision": "REUSE",
+      "ids": [
+        "demo:MultiChoice"
+      ],
+      "reason": "Keep selected extras as a collection.",
+      "evidence": [
+        "packages/demo-ui/src/index.tsx:120",
+        "packages/demo-ui/src/index.tsx:152"
+      ]
+    }
+  ]
+}

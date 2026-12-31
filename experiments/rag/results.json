@@ -1,0 +1,1028 @@
+{
+  "model": "qwen3:4b",
+  "embedding": "qwen3-embedding:0.6b",
+  "results": [
+    {
+      "query": "确认弹窗，支持取消和确认",
+      "mode": "mixed",
+      "required": [
+        "dialog"
+      ],
+      "negated": false,
+      "options": [
+        {
+          "intent": "dialog",
+          "decision": "REUSE",
+          "reason": "Reuse built-in confirmation actions. Do not implement an overlay.",
+          "ids": [
+            "demo:Modal"
+          ]
+        }
+      ],
+      "hybrid": [
+        "dialog",
+        "action",
+        "multiple"
+      ],
+      "generated": true,
+      "proposal": {
+        "uses": [
+          {
+            "intent": "dialog",
+            "id": "demo:Modal",
+            "ref": "E1",
+            "props": [
+              "title",
+              "open",
+              "children",
+              "onConfirm",
+              "onCancel"
+            ]
+          }
+        ],
+        "reason": "Reuse built-in confirmation actions with required props from evidence"
+      },
+      "status": "CONTRACT_OK",
+      "issues": [],
+      "verified": [
+        {
+          "intent": "dialog",
+          "id": "demo:Modal",
+          "version": "0.1.0",
+          "decision": "REUSE",
+          "ref": "E1",
+          "props": [
+            {
+              "name": "title",
+              "type": "string",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:187"
+            },
+            {
+              "name": "open",
+              "type": "boolean",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:188"
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:189"
+            },
+            {
+              "name": "onConfirm",
+              "type": "() => void",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:191"
+            },
+            {
+              "name": "onCancel",
+              "type": "() => void",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:190"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query": "商品规格和加料弹窗，数量和底部操作栏",
+      "mode": "mixed",
+      "required": [
+        "dialog",
+        "toolbar",
+        "quantity",
+        "single",
+        "multiple"
+      ],
+      "negated": false,
+      "options": [
+        {
+          "intent": "dialog",
+          "decision": "REUSE",
+          "reason": "Reuse built-in confirmation actions. Do not implement an overlay.",
+          "ids": [
+            "demo:Modal"
+          ]
+        },
+        {
+          "intent": "toolbar",
+          "decision": "REUSE",
+          "reason": "Use one-dimensional alignment and spacing for the action bar.",
+          "ids": [
+            "demo:Flex"
+          ]
+        },
+        {
+          "intent": "quantity",
+          "decision": "REUSE",
+          "reason": "Whole units only; enforce bounds in the consumer.",
+          "ids": [
+            "demo:Stepper"
+          ]
+        },
+        {
+          "intent": "single",
+          "decision": "REUSE",
+          "reason": "Select one option. Check the callback type before binding state.",
+          "ids": [
+            "demo:ChoiceGroup"
+          ]
+        },
+        {
+          "intent": "multiple",
+          "decision": "REUSE",
+          "reason": "Keep selected extras as a collection.",
+          "ids": [
+            "demo:MultiChoice"
+          ]
+        }
+      ],
+      "hybrid": [
+        "quantity",
+        "dialog",
+        "multiple"
+      ],
+      "generated": true,
+      "proposal": {
+        "uses": [
+          {
+            "intent": "dialog",
+            "id": "demo:Modal",
+            "ref": "E1",
+            "props": [
+              "title",
+              "open",
+              "children",
+              "onConfirm",
+              "onCancel"
+            ]
+          },
+          {
+            "intent": "toolbar",
+            "id": "demo:Flex",
+            "ref": "E2",
+            "props": [
+              "children"
+            ]
+          },
+          {
+            "intent": "quantity",
+            "id": "demo:Stepper",
+            "ref": "E3",
+            "props": [
+              "value",
+              "onChange"
+            ]
+          },
+          {
+            "intent": "single",
+            "id": "demo:ChoiceGroup",
+            "ref": "E4",
+            "props": [
+              "label",
+              "value",
+              "options",
+              "onChange"
+            ]
+          },
+          {
+            "intent": "multiple",
+            "id": "demo:MultiChoice",
+            "ref": "E5",
+            "props": [
+              "label",
+              "value",
+              "options",
+              "onChange"
+            ]
+          }
+        ],
+        "reason": "All required intents matched evidence with exact prop names and reuse decisions."
+      },
+      "status": "CONTRACT_OK",
+      "issues": [],
+      "verified": [
+        {
+          "intent": "dialog",
+          "id": "demo:Modal",
+          "version": "0.1.0",
+          "decision": "REUSE",
+          "ref": "E1",
+          "props": [
+            {
+              "name": "title",
+              "type": "string",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:187"
+            },
+            {
+              "name": "open",
+              "type": "boolean",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:188"
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:189"
+            },
+            {
+              "name": "onConfirm",
+              "type": "() => void",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:191"
+            },
+            {
+              "name": "onCancel",
+              "type": "() => void",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:190"
+            }
+          ]
+        },
+        {
+          "intent": "toolbar",
+          "id": "demo:Flex",
+          "version": "0.1.0",
+          "decision": "REUSE",
+          "ref": "E2",
+          "props": [
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:8"
+            }
+          ]
+        },
+        {
+          "intent": "quantity",
+          "id": "demo:Stepper",
+          "version": "0.1.0",
+          "decision": "REUSE",
+          "ref": "E3",
+          "props": [
+            {
+              "name": "value",
+              "type": "number",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:86"
+            },
+            {
+              "name": "onChange",
+              "type": "(next: number) => void",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:87"
+            }
+          ]
+        },
+        {
+          "intent": "single",
+          "id": "demo:ChoiceGroup",
+          "version": "0.1.0",
+          "decision": "REUSE",
+          "ref": "E4",
+          "props": [
+            {
+              "name": "label",
+              "type": "string",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:120"
+            },
+            {
+              "name": "value",
+              "type": "string",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:126"
+            },
+            {
+              "name": "options",
+              "type": "readonly string[]",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:120"
+            },
+            {
+              "name": "onChange",
+              "type": "(next: string) => void",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:126"
+            }
+          ]
+        },
+        {
+          "intent": "multiple",
+          "id": "demo:MultiChoice",
+          "version": "0.1.0",
+          "decision": "REUSE",
+          "ref": "E5",
+          "props": [
+            {
+              "name": "label",
+              "type": "string",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:120"
+            },
+            {
+              "name": "value",
+              "type": "readonly string[]",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:152"
+            },
+            {
+              "name": "options",
+              "type": "readonly string[]",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:120"
+            },
+            {
+              "name": "onChange",
+              "type": "(next: string[]) => void",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:152"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query": "称重数量弹窗，允许每次增加 0.25 kg",
+      "mode": "mixed",
+      "required": [
+        "dialog",
+        "decimal"
+      ],
+      "negated": false,
+      "options": [
+        {
+          "intent": "dialog",
+          "decision": "REUSE",
+          "reason": "Reuse built-in confirmation actions. Do not implement an overlay.",
+          "ids": [
+            "demo:Modal"
+          ]
+        },
+        {
+          "intent": "decimal",
+          "decision": "FALLBACK",
+          "reason": "demo:Stepper only accepts safe integers, advances by one and has no step prop. No other demo numeric input. Set step and precision explicitly. Handle null before saving.",
+          "ids": [
+            "antd:InputNumber"
+          ]
+        }
+      ],
+      "hybrid": [
+        "decimal",
+        "quantity",
+        "dialog"
+      ],
+      "generated": true,
+      "proposal": {
+        "uses": [
+          {
+            "intent": "dialog",
+            "id": "demo:Modal",
+            "ref": "E1",
+            "props": [
+              "title",
+              "open",
+              "children",
+              "onConfirm",
+              "on:Cancel"
+            ]
+          },
+          {
+            "intent": "decimal",
+            "id": "antd:InputNumber",
+            "ref": "E2",
+            "props": [
+              "value",
+              "min",
+              "max",
+              "step",
+              "precision",
+              "onChange"
+            ]
+          }
+        ],
+        "reason": "Reuse built-in dialog and decimal inputs with explicit step and precision for 0.25kg increments."
+      },
+      "status": "REJECTED",
+      "issues": [
+        "UNDECLARED_PROP: demo:Modal.on:Cancel",
+        "MISSING_REQUIRED: demo:Modal.onCancel"
+      ],
+      "verified": []
+    },
+    {
+      "query": "散装咖啡豆每次加 0.25 磅",
+      "mode": "mixed",
+      "required": [],
+      "negated": false,
+      "options": [
+        {
+          "intent": "decimal",
+          "decision": "FALLBACK",
+          "reason": "demo:Stepper only accepts safe integers, advances by one and has no step prop. No other demo numeric input. Set step and precision explicitly. Handle null before saving.",
+          "ids": [
+            "antd:InputNumber"
+          ]
+        },
+        {
+          "intent": "quantity",
+          "decision": "REUSE",
+          "reason": "Whole units only; enforce bounds in the consumer.",
+          "ids": [
+            "demo:Stepper"
+          ]
+        },
+        {
+          "intent": "multiple",
+          "decision": "REUSE",
+          "reason": "Keep selected extras as a collection.",
+          "ids": [
+            "demo:MultiChoice"
+          ]
+        }
+      ],
+      "hybrid": [
+        "decimal",
+        "quantity",
+        "multiple"
+      ],
+      "generated": true,
+      "proposal": {
+        "uses": [
+          {
+            "intent": "decimal",
+            "id": "antd:InputNumber",
+            "ref": "E1",
+            "props": [
+              "value",
+              "min",
+              "max",
+              "step",
+              "precision",
+              "onChange"
+            ]
+          },
+          {
+            "intent": "quantity",
+            "id": "demo:Stepper",
+            "ref": "E2",
+            "props": [
+              "value",
+              "onChange"
+            ]
+          },
+          {
+            "intent": "multiple",
+            "id": "demo:MultiChoice",
+            "ref": "E3",
+            "props": [
+              "label",
+              "value",
+              "options",
+              "onChange"
+            ]
+          }
+        ],
+        "reason": "Query specifies decimal quantity with 0.25 pounds; stepper handles whole units; multi-choice for extras."
+      },
+      "status": "VERIFY",
+      "issues": [
+        "SEMANTIC_ONLY",
+        "UNCONFIRMED_INTENT"
+      ],
+      "verified": [
+        {
+          "intent": "decimal",
+          "id": "antd:InputNumber",
+          "version": "6.7.5",
+          "decision": "FALLBACK",
+          "ref": "E1",
+          "props": [
+            {
+              "name": "value",
+              "type": "number | null | undefined",
+              "required": false,
+              "evidence": "node_modules/@rc-component/input-number/es/InputNumber.d.ts:18"
+            },
+            {
+              "name": "min",
+              "type": "number | undefined",
+              "required": false,
+              "evidence": "node_modules/@rc-component/input-number/es/InputNumber.d.ts:22"
+            },
+            {
+              "name": "max",
+              "type": "number | undefined",
+              "required": false,
+              "evidence": "node_modules/@rc-component/input-number/es/InputNumber.d.ts:23"
+            },
+            {
+              "name": "step",
+              "type": "ValueType | undefined",
+              "required": false,
+              "evidence": "node_modules/@rc-component/input-number/es/InputNumber.d.ts:24"
+            },
+            {
+              "name": "precision",
+              "type": "number | undefined",
+              "required": false,
+              "evidence": "node_modules/@rc-component/input-number/es/InputNumber.d.ts:44"
+            },
+            {
+              "name": "onChange",
+              "type": "((value: number | null) => void) | undefined",
+              "required": false,
+              "evidence": "node_modules/@rc-component/input-number/es/InputNumber.d.ts:48"
+            }
+          ]
+        },
+        {
+          "intent": "quantity",
+          "id": "demo:Stepper",
+          "version": "0.1.0",
+          "decision": "REUSE",
+          "ref": "E2",
+          "props": [
+            {
+              "name": "value",
+              "type": "number",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:86"
+            },
+            {
+              "name": "onChange",
+              "type": "(next: number) => void",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:87"
+            }
+          ]
+        },
+        {
+          "intent": "multiple",
+          "id": "demo:MultiChoice",
+          "version": "0.1.0",
+          "decision": "REUSE",
+          "ref": "E3",
+          "props": [
+            {
+              "name": "label",
+              "type": "string",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:120"
+            },
+            {
+              "name": "value",
+              "type": "readonly string[]",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:152"
+            },
+            {
+              "name": "options",
+              "type": "readonly string[]",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:120"
+            },
+            {
+              "name": "onChange",
+              "type": "(next: string[]) => void",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:152"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query": "Choosing pickup should automatically deselect delivery",
+      "mode": "mixed",
+      "required": [],
+      "negated": false,
+      "options": [
+        {
+          "intent": "multiple",
+          "decision": "REUSE",
+          "reason": "Keep selected extras as a collection.",
+          "ids": [
+            "demo:MultiChoice"
+          ]
+        },
+        {
+          "intent": "single",
+          "decision": "REUSE",
+          "reason": "Select one option. Check the callback type before binding state.",
+          "ids": [
+            "demo:ChoiceGroup"
+          ]
+        },
+        {
+          "intent": "dialog",
+          "decision": "REUSE",
+          "reason": "Reuse built-in confirmation actions. Do not implement an overlay.",
+          "ids": [
+            "demo:Modal"
+          ]
+        }
+      ],
+      "hybrid": [
+        "multiple",
+        "single",
+        "dialog"
+      ],
+      "generated": true,
+      "proposal": {
+        "uses": [
+          {
+            "intent": "multiple",
+            "id": "demo:MultiChoice",
+            "ref": "E1",
+            "props": [
+              "label",
+              "value",
+              "options",
+              "onChange"
+            ]
+          },
+          {
+            "intent": "single",
+            "id": "demo:ChoiceGroup",
+            "ref": "E2",
+            "props": [
+              "label",
+              "value",
+              "options",
+              "onChange"
+            ]
+          },
+          {
+            "intent": "dialog",
+            "id": "demo:Modal",
+            "ref": "E3",
+            "props": [
+              "title",
+              "open",
+              "children",
+              "onConfirm",
+              "onCancel"
+            ]
+          }
+        ],
+        "reason": "All required intents covered with exact IDs and props from evidence."
+      },
+      "status": "VERIFY",
+      "issues": [
+        "SEMANTIC_ONLY",
+        "UNCONFIRMED_INTENT"
+      ],
+      "verified": [
+        {
+          "intent": "multiple",
+          "id": "demo:MultiChoice",
+          "version": "0.1.0",
+          "decision": "REUSE",
+          "ref": "E1",
+          "props": [
+            {
+              "name": "label",
+              "type": "string",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:120"
+            },
+            {
+              "name": "value",
+              "type": "readonly string[]",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:152"
+            },
+            {
+              "name": "options",
+              "type": "readonly string[]",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:120"
+            },
+            {
+              "name": "onChange",
+              "type": "(next: string[]) => void",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:152"
+            }
+          ]
+        },
+        {
+          "intent": "single",
+          "id": "demo:ChoiceGroup",
+          "version": "0.1.0",
+          "decision": "REUSE",
+          "ref": "E2",
+          "props": [
+            {
+              "name": "label",
+              "type": "string",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:120"
+            },
+            {
+              "name": "value",
+              "type": "string",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:126"
+            },
+            {
+              "name": "options",
+              "type": "readonly string[]",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:120"
+            },
+            {
+              "name": "onChange",
+              "type": "(next: string) => void",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:126"
+            }
+          ]
+        },
+        {
+          "intent": "dialog",
+          "id": "demo:Modal",
+          "version": "0.1.0",
+          "decision": "REUSE",
+          "ref": "E3",
+          "props": [
+            {
+              "name": "title",
+              "type": "string",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:187"
+            },
+            {
+              "name": "open",
+              "type": "boolean",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:188"
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:189"
+            },
+            {
+              "name": "onConfirm",
+              "type": "() => void",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:191"
+            },
+            {
+              "name": "onCancel",
+              "type": "() => void",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:190"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query": "只要整数数量，不要小数",
+      "mode": "mixed",
+      "required": [],
+      "negated": true,
+      "options": [
+        {
+          "intent": "quantity",
+          "decision": "REUSE",
+          "reason": "Whole units only; enforce bounds in the consumer.",
+          "ids": [
+            "demo:Stepper"
+          ]
+        },
+        {
+          "intent": "decimal",
+          "decision": "FALLBACK",
+          "reason": "demo:Stepper only accepts safe integers, advances by one and has no step prop. No other demo numeric input. Set step and precision explicitly. Handle null before saving.",
+          "ids": [
+            "antd:InputNumber"
+          ]
+        },
+        {
+          "intent": "matrix",
+          "decision": "REUSE",
+          "reason": "Use equal columns. Ant uses a Row with Col children.",
+          "ids": [
+            "demo:Grid"
+          ]
+        }
+      ],
+      "hybrid": [
+        "quantity",
+        "decimal",
+        "matrix"
+      ],
+      "generated": false,
+      "proposal": {
+        "reason": "Pre-flight: negation requires review",
+        "uses": []
+      },
+      "status": "VERIFY",
+      "issues": [
+        "ABSTAINED",
+        "NEGATED_CONSTRAINT"
+      ],
+      "verified": []
+    },
+    {
+      "query": "地图选点",
+      "mode": "mixed",
+      "required": [],
+      "negated": false,
+      "options": [
+        {
+          "intent": "single",
+          "decision": "REUSE",
+          "reason": "Select one option. Check the callback type before binding state.",
+          "ids": [
+            "demo:ChoiceGroup"
+          ]
+        },
+        {
+          "intent": "action",
+          "decision": "REUSE",
+          "reason": "Check button type and event semantics in the selected library.",
+          "ids": [
+            "demo:Button"
+          ]
+        },
+        {
+          "intent": "multiple",
+          "decision": "REUSE",
+          "reason": "Keep selected extras as a collection.",
+          "ids": [
+            "demo:MultiChoice"
+          ]
+        }
+      ],
+      "hybrid": [
+        "single",
+        "action",
+        "multiple"
+      ],
+      "generated": true,
+      "proposal": {
+        "uses": [
+          {
+            "intent": "single",
+            "id": "demo:ChoiceGroup",
+            "ref": "E1",
+            "props": [
+              "label",
+              "value",
+              "options",
+              "onChange"
+            ]
+          },
+          {
+            "intent": "action",
+            "id": "demo:Button",
+            "ref": "E2",
+            "props": [
+              "children",
+              "tone",
+              "disabled",
+              "type",
+              "onClick"
+            ]
+          },
+          {
+            "intent": "multiple",
+            "id": "demo:MultiChoice",
+            "ref": "E3",
+            "props": [
+              "label",
+              "value",
+              "options",
+              "onChange"
+            ]
+          }
+        ],
+        "reason": "All required intents matched evidence with exact props. No negation."
+      },
+      "status": "VERIFY",
+      "issues": [
+        "SEMANTIC_ONLY",
+        "UNCONFIRMED_INTENT"
+      ],
+      "verified": [
+        {
+          "intent": "single",
+          "id": "demo:ChoiceGroup",
+          "version": "0.1.0",
+          "decision": "REUSE",
+          "ref": "E1",
+          "props": [
+            {
+              "name": "label",
+              "type": "string",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:120"
+            },
+            {
+              "name": "value",
+              "type": "string",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:126"
+            },
+            {
+              "name": "options",
+              "type": "readonly string[]",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:120"
+            },
+            {
+              "name": "onChange",
+              "type": "(next: string) => void",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:126"
+            }
+          ]
+        },
+        {
+          "intent": "action",
+          "id": "demo:Button",
+          "version": "0.1.0",
+          "decision": "REUSE",
+          "ref": "E2",
+          "props": [
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": false,
+              "evidence": "node_modules/@types/react/index.d.ts:2361"
+            },
+            {
+              "name": "tone",
+              "type": "\"primary\" | \"outline\" | \"text\" | \"danger\" | undefined",
+              "required": false,
+              "evidence": "packages/demo-ui/src/index.tsx:60"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean | undefined",
+              "required": false,
+              "evidence": "node_modules/@types/react/index.d.ts:3147"
+            },
+            {
+              "name": "type",
+              "type": "\"submit\" | \"reset\" | \"button\" | undefined",
+              "required": false,
+              "evidence": "node_modules/@types/react/index.d.ts:3161"
+            },
+            {
+              "name": "onClick",
+              "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+              "required": false,
+              "evidence": "node_modules/@types/react/index.d.ts:2469"
+            }
+          ]
+        },
+        {
+          "intent": "multiple",
+          "id": "demo:MultiChoice",
+          "version": "0.1.0",
+          "decision": "REUSE",
+          "ref": "E3",
+          "props": [
+            {
+              "name": "label",
+              "type": "string",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:120"
+            },
+            {
+              "name": "value",
+              "type": "readonly string[]",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:152"
+            },
+            {
+              "name": "options",
+              "type": "readonly string[]",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:120"
+            },
+            {
+              "name": "onChange",
+              "type": "(next: string[]) => void",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:152"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

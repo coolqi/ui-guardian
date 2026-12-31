@@ -1,0 +1,14 @@
+node_modules/
+dist/
+storybook-static/
+.env*
+*.log
+.DS_Store
+coverage/
+
+__pycache__/
+
+evaluations/bench/*.local.json*
+
+release/
+.wrangler/

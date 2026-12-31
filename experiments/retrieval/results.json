@@ -1,0 +1,1729 @@
+{
+  "model": "qwen3-embedding:0.6b",
+  "dimension": 1024,
+  "mode": "mixed",
+  "selector": "hybrid",
+  "results": [
+    {
+      "query": "确认框",
+      "rankings": {
+        "keyword": [
+          "dialog"
+        ],
+        "vector": [
+          "dialog",
+          "action",
+          "single"
+        ],
+        "hybrid": [
+          "dialog",
+          "action",
+          "single"
+        ],
+        "rerank": [
+          "dialog",
+          "action",
+          "single"
+        ]
+      },
+      "cosine": {
+        "dialog": 0.6005,
+        "toolbar": 0.4213,
+        "matrix": 0.4297,
+        "action": 0.5313,
+        "text": 0.4593,
+        "quantity": 0.4402,
+        "decimal": 0.4636,
+        "single": 0.5039,
+        "multiple": 0.487
+      },
+      "matches": [
+        "dialog"
+      ],
+      "candidate": {
+        "intent": "dialog",
+        "decision": "REUSE",
+        "ids": [
+          "demo:Modal"
+        ],
+        "reason": "Reuse built-in confirmation actions. Do not implement an overlay.",
+        "evidence": [
+          "packages/demo-ui/src/index.tsx:187",
+          "packages/demo-ui/src/index.tsx:188",
+          "packages/demo-ui/src/index.tsx:189",
+          "packages/demo-ui/src/index.tsx:191",
+          "packages/demo-ui/src/index.tsx:190",
+          "packages/demo-ui/src/index.tsx:194",
+          "packages/demo-ui/src/index.tsx:193",
+          "packages/demo-ui/src/index.tsx:192"
+        ]
+      },
+      "action": "REUSE",
+      "group": "literal",
+      "expected": "dialog"
+    },
+    {
+      "query": "action bar",
+      "rankings": {
+        "keyword": [
+          "toolbar",
+          "action"
+        ],
+        "vector": [
+          "toolbar",
+          "text",
+          "dialog"
+        ],
+        "hybrid": [
+          "toolbar",
+          "action",
+          "text"
+        ],
+        "rerank": [
+          "toolbar",
+          "text",
+          "action"
+        ]
+      },
+      "cosine": {
+        "dialog": 0.5323,
+        "toolbar": 0.5952,
+        "matrix": 0.4222,
+        "action": 0.5239,
+        "text": 0.5397,
+        "quantity": 0.4584,
+        "decimal": 0.5004,
+        "single": 0.4406,
+        "multiple": 0.5077
+      },
+      "matches": [
+        "toolbar",
+        "action"
+      ],
+      "candidate": {
+        "intent": "toolbar",
+        "decision": "REUSE",
+        "ids": [
+          "demo:Flex"
+        ],
+        "reason": "Use one-dimensional alignment and spacing for the action bar.",
+        "evidence": [
+          "packages/demo-ui/src/index.tsx:18",
+          "packages/demo-ui/src/index.tsx:19",
+          "packages/demo-ui/src/index.tsx:8",
+          "packages/demo-ui/src/index.tsx:17",
+          "packages/demo-ui/src/index.tsx:20"
+        ]
+      },
+      "action": "VERIFY",
+      "group": "literal",
+      "expected": "toolbar"
+    },
+    {
+      "query": "等宽矩阵",
+      "rankings": {
+        "keyword": [
+          "matrix"
+        ],
+        "vector": [
+          "matrix",
+          "toolbar",
+          "decimal"
+        ],
+        "hybrid": [
+          "matrix",
+          "toolbar",
+          "decimal"
+        ],
+        "rerank": [
+          "matrix",
+          "toolbar",
+          "decimal"
+        ]
+      },
+      "cosine": {
+        "dialog": 0.3653,
+        "toolbar": 0.5226,
+        "matrix": 0.5574,
+        "action": 0.3838,
+        "text": 0.4599,
+        "quantity": 0.4225,
+        "decimal": 0.4756,
+        "single": 0.3587,
+        "multiple": 0.4029
+      },
+      "matches": [
+        "matrix"
+      ],
+      "candidate": {
+        "intent": "matrix",
+        "decision": "REUSE",
+        "ids": [
+          "demo:Grid"
+        ],
+        "reason": "Use equal columns. Ant uses a Row with Col children.",
+        "evidence": [
+          "packages/demo-ui/src/index.tsx:41",
+          "packages/demo-ui/src/index.tsx:8"
+        ]
+      },
+      "action": "REUSE",
+      "group": "literal",
+      "expected": "matrix"
+    },
+    {
+      "query": "primary button",
+      "rankings": {
+        "keyword": [
+          "action"
+        ],
+        "vector": [
+          "text",
+          "action",
+          "decimal"
+        ],
+        "hybrid": [
+          "action",
+          "text",
+          "decimal"
+        ],
+        "rerank": [
+          "text",
+          "action",
+          "decimal"
+        ]
+      },
+      "cosine": {
+        "dialog": 0.5124,
+        "toolbar": 0.4623,
+        "matrix": 0.4289,
+        "action": 0.5986,
+        "text": 0.61,
+        "quantity": 0.5017,
+        "decimal": 0.5421,
+        "single": 0.4701,
+        "multiple": 0.4438
+      },
+      "matches": [
+        "action"
+      ],
+      "candidate": {
+        "intent": "action",
+        "decision": "REUSE",
+        "ids": [
+          "demo:Button"
+        ],
+        "reason": "Check button type and event semantics in the selected library.",
+        "evidence": [
+          "node_modules/@types/react/index.d.ts:2361",
+          "packages/demo-ui/src/index.tsx:60",
+          "node_modules/@types/react/index.d.ts:3147",
+          "node_modules/@types/react/index.d.ts:3161",
+          "node_modules/@types/react/index.d.ts:2469"
+        ]
+      },
+      "action": "REUSE",
+      "group": "literal",
+      "expected": "action"
+    },
+    {
+      "query": "Label",
+      "rankings": {
+        "keyword": [
+          "text"
+        ],
+        "vector": [
+          "text",
+          "decimal",
+          "action"
+        ],
+        "hybrid": [
+          "text",
+          "decimal",
+          "action"
+        ],
+        "rerank": [
+          "text",
+          "decimal",
+          "action"
+        ]
+      },
+      "cosine": {
+        "dialog": 0.4493,
+        "toolbar": 0.4706,
+        "matrix": 0.4466,
+        "action": 0.499,
+        "text": 0.6338,
+        "quantity": 0.4574,
+        "decimal": 0.5468,
+        "single": 0.4238,
+        "multiple": 0.4397
+      },
+      "matches": [
+        "text"
+      ],
+      "candidate": {
+        "intent": "text",
+        "decision": "REUSE",
+        "ids": [
+          "demo:Label"
+        ],
+        "reason": "Express secondary or highlighted text with a semantic component.",
+        "evidence": [
+          "packages/demo-ui/src/index.tsx:75",
+          "packages/demo-ui/src/index.tsx:74"
+        ]
+      },
+      "action": "REUSE",
+      "group": "literal",
+      "expected": "text"
+    },
+    {
+      "query": "quantity stepper",
+      "rankings": {
+        "keyword": [
+          "quantity"
+        ],
+        "vector": [
+          "decimal",
+          "quantity",
+          "text"
+        ],
+        "hybrid": [
+          "quantity",
+          "decimal",
+          "text"
+        ],
+        "rerank": [
+          "decimal",
+          "quantity",
+          "text"
+        ]
+      },
+      "cosine": {
+        "dialog": 0.4302,
+        "toolbar": 0.5394,
+        "matrix": 0.527,
+        "action": 0.5065,
+        "text": 0.5763,
+        "quantity": 0.7201,
+        "decimal": 0.7352,
+        "single": 0.4609,
+        "multiple": 0.525
+      },
+      "matches": [
+        "quantity"
+      ],
+      "candidate": {
+        "intent": "quantity",
+        "decision": "REUSE",
+        "ids": [
+          "demo:Stepper"
+        ],
+        "reason": "Whole units only; enforce bounds in the consumer.",
+        "evidence": [
+          "packages/demo-ui/src/index.tsx:86",
+          "packages/demo-ui/src/index.tsx:88",
+          "packages/demo-ui/src/index.tsx:89",
+          "packages/demo-ui/src/index.tsx:90",
+          "packages/demo-ui/src/index.tsx:87"
+        ]
+      },
+      "action": "REUSE",
+      "group": "literal",
+      "expected": "quantity"
+    },
+    {
+      "query": "称重数量",
+      "rankings": {
+        "keyword": [
+          "quantity",
+          "decimal"
+        ],
+        "vector": [
+          "decimal",
+          "quantity",
+          "multiple"
+        ],
+        "hybrid": [
+          "decimal",
+          "quantity",
+          "multiple"
+        ],
+        "rerank": [
+          "decimal",
+          "multiple",
+          "quantity"
+        ]
+      },
+      "cosine": {
+        "dialog": 0.3908,
+        "toolbar": 0.3982,
+        "matrix": 0.4068,
+        "action": 0.4228,
+        "text": 0.4322,
+        "quantity": 0.5642,
+        "decimal": 0.6169,
+        "single": 0.3861,
+        "multiple": 0.4501
+      },
+      "matches": [
+        "decimal"
+      ],
+      "candidate": {
+        "intent": "decimal",
+        "decision": "FALLBACK",
+        "ids": [
+          "antd:InputNumber"
+        ],
+        "reason": "demo:Stepper only accepts safe integers, advances by one and has no step prop. No other demo numeric input. Set step and precision explicitly. Handle null before saving.",
+        "evidence": [
+          "packages/demo-ui/src/index.tsx",
+          "node_modules/@rc-component/input-number/es/InputNumber.d.ts:18",
+          "node_modules/@rc-component/input-number/es/InputNumber.d.ts:22",
+          "node_modules/@rc-component/input-number/es/InputNumber.d.ts:23",
+          "node_modules/@rc-component/input-number/es/InputNumber.d.ts:24",
+          "node_modules/@rc-component/input-number/es/InputNumber.d.ts:44",
+          "node_modules/@rc-component/input-number/es/InputNumber.d.ts:48"
+        ]
+      },
+      "action": "FALLBACK",
+      "group": "literal",
+      "expected": "decimal"
+    },
+    {
+      "query": "单选规格",
+      "rankings": {
+        "keyword": [
+          "single"
+        ],
+        "vector": [
+          "decimal",
+          "single",
+          "matrix"
+        ],
+        "hybrid": [
+          "single",
+          "decimal",
+          "matrix"
+        ],
+        "rerank": [
+          "decimal",
+          "single",
+          "matrix"
+        ]
+      },
+      "cosine": {
+        "dialog": 0.3127,
+        "toolbar": 0.4024,
+        "matrix": 0.4459,
+        "action": 0.3908,
+        "text": 0.4232,
+        "quantity": 0.418,
+        "decimal": 0.4965,
+        "single": 0.4726,
+        "multiple": 0.4398
+      },
+      "matches": [
+        "single"
+      ],
+      "candidate": {
+        "intent": "single",
+        "decision": "REUSE",
+        "ids": [
+          "demo:ChoiceGroup"
+        ],
+        "reason": "Select one option. Check the callback type before binding state.",
+        "evidence": [
+          "packages/demo-ui/src/index.tsx:120",
+          "packages/demo-ui/src/index.tsx:126"
+        ]
+      },
+      "action": "REUSE",
+      "group": "literal",
+      "expected": "single"
+    },
+    {
+      "query": "checkbox",
+      "rankings": {
+        "keyword": [
+          "multiple"
+        ],
+        "vector": [
+          "action",
+          "multiple",
+          "single"
+        ],
+        "hybrid": [
+          "multiple",
+          "action",
+          "single"
+        ],
+        "rerank": [
+          "action",
+          "multiple",
+          "single"
+        ]
+      },
+      "cosine": {
+        "dialog": 0.4837,
+        "toolbar": 0.4333,
+        "matrix": 0.4079,
+        "action": 0.6124,
+        "text": 0.5428,
+        "quantity": 0.4446,
+        "decimal": 0.5372,
+        "single": 0.5597,
+        "multiple": 0.5945
+      },
+      "matches": [
+        "multiple"
+      ],
+      "candidate": {
+        "intent": "multiple",
+        "decision": "REUSE",
+        "ids": [
+          "demo:MultiChoice"
+        ],
+        "reason": "Keep selected extras as a collection.",
+        "evidence": [
+          "packages/demo-ui/src/index.tsx:120",
+          "packages/demo-ui/src/index.tsx:152"
+        ]
+      },
+      "action": "REUSE",
+      "group": "literal",
+      "expected": "multiple"
+    },
+    {
+      "query": "离开前先问用户是否保存草稿，选择后才能继续",
+      "rankings": {
+        "keyword": [],
+        "vector": [
+          "dialog",
+          "text",
+          "multiple"
+        ],
+        "hybrid": [
+          "dialog",
+          "text",
+          "multiple"
+        ],
+        "rerank": [
+          "dialog",
+          "text",
+          "multiple"
+        ]
+      },
+      "cosine": {
+        "dialog": 0.5393,
+        "toolbar": 0.3932,
+        "matrix": 0.3852,
+        "action": 0.4825,
+        "text": 0.5056,
+        "quantity": 0.4163,
+        "decimal": 0.4964,
+        "single": 0.4898,
+        "multiple": 0.4994
+      },
+      "matches": [],
+      "candidate": {
+        "intent": "dialog",
+        "decision": "REUSE",
+        "ids": [
+          "demo:Modal"
+        ],
+        "reason": "Reuse built-in confirmation actions. Do not implement an overlay.",
+        "evidence": [
+          "packages/demo-ui/src/index.tsx:187",
+          "packages/demo-ui/src/index.tsx:188",
+          "packages/demo-ui/src/index.tsx:189",
+          "packages/demo-ui/src/index.tsx:191",
+          "packages/demo-ui/src/index.tsx:190",
+          "packages/demo-ui/src/index.tsx:194",
+          "packages/demo-ui/src/index.tsx:193",
+          "packages/demo-ui/src/index.tsx:192"
+        ]
+      },
+      "action": "VERIFY",
+      "group": "zh",
+      "expected": "dialog"
+    },
+    {
+      "query": "把上一步放左边，下一步放右边，两个控件在同一行",
+      "rankings": {
+        "keyword": [],
+        "vector": [
+          "toolbar",
+          "matrix",
+          "action"
+        ],
+        "hybrid": [
+          "toolbar",
+          "matrix",
+          "action"
+        ],
+        "rerank": [
+          "toolbar",
+          "matrix",
+          "action"
+        ]
+      },
+      "cosine": {
+        "dialog": 0.4161,
+        "toolbar": 0.6903,
+        "matrix": 0.6367,
+        "action": 0.4565,
+        "text": 0.4187,
+        "quantity": 0.4042,
+        "decimal": 0.4501,
+        "single": 0.4546,
+        "multiple": 0.4352
+      },
+      "matches": [],
+      "candidate": {
+        "intent": "toolbar",
+        "decision": "REUSE",
+        "ids": [
+          "demo:Flex"
+        ],
+        "reason": "Use one-dimensional alignment and spacing for the action bar.",
+        "evidence": [
+          "packages/demo-ui/src/index.tsx:18",
+          "packages/demo-ui/src/index.tsx:19",
+          "packages/demo-ui/src/index.tsx:8",
+          "packages/demo-ui/src/index.tsx:17",
+          "packages/demo-ui/src/index.tsx:20"
+        ]
+      },
+      "action": "VERIFY",
+      "group": "zh",
+      "expected": "toolbar"
+    },
+    {
+      "query": "收银键盘每排三个键，四排上下对齐",
+      "rankings": {
+        "keyword": [],
+        "vector": [
+          "matrix",
+          "toolbar",
+          "decimal"
+        ],
+        "hybrid": [
+          "matrix",
+          "toolbar",
+          "decimal"
+        ],
+        "rerank": [
+          "matrix",
+          "toolbar",
+          "decimal"
+        ]
+      },
+      "cosine": {
+        "dialog": 0.2826,
+        "toolbar": 0.4706,
+        "matrix": 0.4981,
+        "action": 0.3879,
+        "text": 0.3207,
+        "quantity": 0.3969,
+        "decimal": 0.4191,
+        "single": 0.3523,
+        "multiple": 0.326
+      },
+      "matches": [],
+      "candidate": {
+        "intent": "matrix",
+        "decision": "REUSE",
+        "ids": [
+          "demo:Grid"
+        ],
+        "reason": "Use equal columns. Ant uses a Row with Col children.",
+        "evidence": [
+          "packages/demo-ui/src/index.tsx:41",
+          "packages/demo-ui/src/index.tsx:8"
+        ]
+      },
+      "action": "VERIFY",
+      "group": "zh",
+      "expected": "matrix"
+    },
+    {
+      "query": "点一下立即提交，正在请求时不能重复点",
+      "rankings": {
+        "keyword": [],
+        "vector": [
+          "action",
+          "single",
+          "decimal"
+        ],
+        "hybrid": [
+          "action",
+          "single",
+          "decimal"
+        ],
+        "rerank": [
+          "action",
+          "single",
+          "decimal"
+        ]
+      },
+      "cosine": {
+        "dialog": 0.4693,
+        "toolbar": 0.3701,
+        "matrix": 0.3771,
+        "action": 0.5567,
+        "text": 0.4507,
+        "quantity": 0.4503,
+        "decimal": 0.4847,
+        "single": 0.4922,
+        "multiple": 0.4417
+      },
+      "matches": [],
+      "candidate": {
+        "intent": "action",
+        "decision": "REUSE",
+        "ids": [
+          "demo:Button"
+        ],
+        "reason": "Check button type and event semantics in the selected library.",
+        "evidence": [
+          "node_modules/@types/react/index.d.ts:2361",
+          "packages/demo-ui/src/index.tsx:60",
+          "node_modules/@types/react/index.d.ts:3147",
+          "node_modules/@types/react/index.d.ts:3161",
+          "node_modules/@types/react/index.d.ts:2469"
+        ]
+      },
+      "action": "VERIFY",
+      "group": "zh",
+      "expected": "action"
+    },
+    {
+      "query": "在价格下方用浅灰小字显示税费说明",
+      "rankings": {
+        "keyword": [],
+        "vector": [
+          "text",
+          "decimal",
+          "quantity"
+        ],
+        "hybrid": [
+          "text",
+          "decimal",
+          "quantity"
+        ],
+        "rerank": [
+          "text",
+          "decimal",
+          "quantity"
+        ]
+      },
+      "cosine": {
+        "dialog": 0.3652,
+        "toolbar": 0.3893,
+        "matrix": 0.3766,
+        "action": 0.377,
+        "text": 0.5611,
+        "quantity": 0.4272,
+        "decimal": 0.5283,
+        "single": 0.3474,
+        "multiple": 0.3914
+      },
+      "matches": [],
+      "candidate": {
+        "intent": "text",
+        "decision": "REUSE",
+        "ids": [
+          "demo:Label"
+        ],
+        "reason": "Express secondary or highlighted text with a semantic component.",
+        "evidence": [
+          "packages/demo-ui/src/index.tsx:75",
+          "packages/demo-ui/src/index.tsx:74"
+        ]
+      },
+      "action": "VERIFY",
+      "group": "zh",
+      "expected": "text"
+    },
+    {
+      "query": "一份起售，点加号多一份，最多九份",
+      "rankings": {
+        "keyword": [],
+        "vector": [
+          "quantity",
+          "decimal",
+          "multiple"
+        ],
+        "hybrid": [
+          "quantity",
+          "decimal",
+          "multiple"
+        ],
+        "rerank": [
+          "quantity",
+          "decimal",
+          "multiple"
+        ]
+      },
+      "cosine": {
+        "dialog": 0.3818,
+        "toolbar": 0.4408,
+        "matrix": 0.441,
+        "action": 0.404,
+        "text": 0.4253,
+        "quantity": 0.5543,
+        "decimal": 0.5143,
+        "single": 0.4675,
+        "multiple": 0.4751
+      },
+      "matches": [],
+      "candidate": {
+        "intent": "quantity",
+        "decision": "REUSE",
+        "ids": [
+          "demo:Stepper"
+        ],
+        "reason": "Whole units only; enforce bounds in the consumer.",
+        "evidence": [
+          "packages/demo-ui/src/index.tsx:86",
+          "packages/demo-ui/src/index.tsx:88",
+          "packages/demo-ui/src/index.tsx:89",
+          "packages/demo-ui/src/index.tsx:90",
+          "packages/demo-ui/src/index.tsx:87"
+        ]
+      },
+      "action": "VERIFY",
+      "group": "zh",
+      "expected": "quantity"
+    },
+    {
+      "query": "散装咖啡豆每次加 0.25 磅",
+      "rankings": {
+        "keyword": [],
+        "vector": [
+          "decimal",
+          "quantity",
+          "multiple"
+        ],
+        "hybrid": [
+          "decimal",
+          "quantity",
+          "multiple"
+        ],
+        "rerank": [
+          "decimal",
+          "quantity",
+          "multiple"
+        ]
+      },
+      "cosine": {
+        "dialog": 0.2158,
+        "toolbar": 0.266,
+        "matrix": 0.2692,
+        "action": 0.2128,
+        "text": 0.2547,
+        "quantity": 0.3794,
+        "decimal": 0.4361,
+        "single": 0.2754,
+        "multiple": 0.3061
+      },
+      "matches": [],
+      "candidate": {
+        "intent": "decimal",
+        "decision": "FALLBACK",
+        "ids": [
+          "antd:InputNumber"
+        ],
+        "reason": "demo:Stepper only accepts safe integers, advances by one and has no step prop. No other demo numeric input. Set step and precision explicitly. Handle null before saving.",
+        "evidence": [
+          "packages/demo-ui/src/index.tsx",
+          "node_modules/@rc-component/input-number/es/InputNumber.d.ts:18",
+          "node_modules/@rc-component/input-number/es/InputNumber.d.ts:22",
+          "node_modules/@rc-component/input-number/es/InputNumber.d.ts:23",
+          "node_modules/@rc-component/input-number/es/InputNumber.d.ts:24",
+          "node_modules/@rc-component/input-number/es/InputNumber.d.ts:44",
+          "node_modules/@rc-component/input-number/es/InputNumber.d.ts:48"
+        ]
+      },
+      "action": "VERIFY",
+      "group": "zh",
+      "expected": "decimal"
+    },
+    {
+      "query": "我需要一个让用户从多个选项中选择一种商品规格的控件",
+      "rankings": {
+        "keyword": [
+          "single"
+        ],
+        "vector": [
+          "single",
+          "multiple",
+          "decimal"
+        ],
+        "hybrid": [
+          "single",
+          "multiple",
+          "decimal"
+        ],
+        "rerank": [
+          "single",
+          "multiple",
+          "decimal"
+        ]
+      },
+      "cosine": {
+        "dialog": 0.4727,
+        "toolbar": 0.5426,
+        "matrix": 0.5062,
+        "action": 0.5798,
+        "text": 0.5178,
+        "quantity": 0.5078,
+        "decimal": 0.588,
+        "single": 0.6113,
+        "multiple": 0.607
+      },
+      "matches": [
+        "single"
+      ],
+      "candidate": {
+        "intent": "single",
+        "decision": "REUSE",
+        "ids": [
+          "demo:ChoiceGroup"
+        ],
+        "reason": "Select one option. Check the callback type before binding state.",
+        "evidence": [
+          "packages/demo-ui/src/index.tsx:120",
+          "packages/demo-ui/src/index.tsx:126"
+        ]
+      },
+      "action": "REUSE",
+      "group": "zh",
+      "expected": "single"
+    },
+    {
+      "query": "珍珠和椰果可以一起选，也能单独去掉珍珠",
+      "rankings": {
+        "keyword": [],
+        "vector": [
+          "multiple",
+          "single",
+          "decimal"
+        ],
+        "hybrid": [
+          "multiple",
+          "single",
+          "decimal"
+        ],
+        "rerank": [
+          "multiple",
+          "single",
+          "decimal"
+        ]
+      },
+      "cosine": {
+        "dialog": 0.3417,
+        "toolbar": 0.2953,
+        "matrix": 0.3168,
+        "action": 0.3245,
+        "text": 0.3158,
+        "quantity": 0.3327,
+        "decimal": 0.3956,
+        "single": 0.4574,
+        "multiple": 0.5196
+      },
+      "matches": [],
+      "candidate": {
+        "intent": "multiple",
+        "decision": "REUSE",
+        "ids": [
+          "demo:MultiChoice"
+        ],
+        "reason": "Keep selected extras as a collection.",
+        "evidence": [
+          "packages/demo-ui/src/index.tsx:120",
+          "packages/demo-ui/src/index.tsx:152"
+        ]
+      },
+      "action": "VERIFY",
+      "group": "zh",
+      "expected": "multiple"
+    },
+    {
+      "query": "Ask before discarding unsaved work and block the screen behind it",
+      "rankings": {
+        "keyword": [],
+        "vector": [
+          "dialog",
+          "text",
+          "action"
+        ],
+        "hybrid": [
+          "dialog",
+          "text",
+          "action"
+        ],
+        "rerank": [
+          "dialog",
+          "text",
+          "action"
+        ]
+      },
+      "cosine": {
+        "dialog": 0.6692,
+        "toolbar": 0.4087,
+        "matrix": 0.3264,
+        "action": 0.484,
+        "text": 0.5021,
+        "quantity": 0.385,
+        "decimal": 0.4285,
+        "single": 0.4579,
+        "multiple": 0.4366
+      },
+      "matches": [],
+      "candidate": {
+        "intent": "dialog",
+        "decision": "REUSE",
+        "ids": [
+          "demo:Modal"
+        ],
+        "reason": "Reuse built-in confirmation actions. Do not implement an overlay.",
+        "evidence": [
+          "packages/demo-ui/src/index.tsx:187",
+          "packages/demo-ui/src/index.tsx:188",
+          "packages/demo-ui/src/index.tsx:189",
+          "packages/demo-ui/src/index.tsx:191",
+          "packages/demo-ui/src/index.tsx:190",
+          "packages/demo-ui/src/index.tsx:194",
+          "packages/demo-ui/src/index.tsx:193",
+          "packages/demo-ui/src/index.tsx:192"
+        ]
+      },
+      "action": "VERIFY",
+      "group": "en",
+      "expected": "dialog"
+    },
+    {
+      "query": "Put save and cancel next to each other with a gap",
+      "rankings": {
+        "keyword": [],
+        "vector": [
+          "toolbar",
+          "dialog",
+          "text"
+        ],
+        "hybrid": [
+          "toolbar",
+          "dialog",
+          "text"
+        ],
+        "rerank": [
+          "toolbar",
+          "dialog",
+          "text"
+        ]
+      },
+      "cosine": {
+        "dialog": 0.5501,
+        "toolbar": 0.5787,
+        "matrix": 0.4824,
+        "action": 0.5071,
+        "text": 0.5227,
+        "quantity": 0.4941,
+        "decimal": 0.5135,
+        "single": 0.4954,
+        "multiple": 0.4785
+      },
+      "matches": [],
+      "candidate": {
+        "intent": "toolbar",
+        "decision": "REUSE",
+        "ids": [
+          "demo:Flex"
+        ],
+        "reason": "Use one-dimensional alignment and spacing for the action bar.",
+        "evidence": [
+          "packages/demo-ui/src/index.tsx:18",
+          "packages/demo-ui/src/index.tsx:19",
+          "packages/demo-ui/src/index.tsx:8",
+          "packages/demo-ui/src/index.tsx:17",
+          "packages/demo-ui/src/index.tsx:20"
+        ]
+      },
+      "action": "VERIFY",
+      "group": "en",
+      "expected": "toolbar"
+    },
+    {
+      "query": "Display twelve identical tiles in three across and four down",
+      "rankings": {
+        "keyword": [],
+        "vector": [
+          "matrix",
+          "toolbar",
+          "text"
+        ],
+        "hybrid": [
+          "matrix",
+          "toolbar",
+          "text"
+        ],
+        "rerank": [
+          "matrix",
+          "toolbar",
+          "text"
+        ]
+      },
+      "cosine": {
+        "dialog": 0.4207,
+        "toolbar": 0.5422,
+        "matrix": 0.6237,
+        "action": 0.4007,
+        "text": 0.5228,
+        "quantity": 0.4954,
+        "decimal": 0.4854,
+        "single": 0.3893,
+        "multiple": 0.4225
+      },
+      "matches": [],
+      "candidate": {
+        "intent": "matrix",
+        "decision": "REUSE",
+        "ids": [
+          "demo:Grid"
+        ],
+        "reason": "Use equal columns. Ant uses a Row with Col children.",
+        "evidence": [
+          "packages/demo-ui/src/index.tsx:41",
+          "packages/demo-ui/src/index.tsx:8"
+        ]
+      },
+      "action": "VERIFY",
+      "group": "en",
+      "expected": "matrix"
+    },
+    {
+      "query": "A disabled submit control becomes clickable after validation",
+      "rankings": {
+        "keyword": [],
+        "vector": [
+          "action",
+          "dialog",
+          "text"
+        ],
+        "hybrid": [
+          "action",
+          "dialog",
+          "text"
+        ],
+        "rerank": [
+          "action",
+          "dialog",
+          "text"
+        ]
+      },
+      "cosine": {
+        "dialog": 0.5125,
+        "toolbar": 0.3842,
+        "matrix": 0.3578,
+        "action": 0.7222,
+        "text": 0.4982,
+        "quantity": 0.4264,
+        "decimal": 0.4936,
+        "single": 0.4633,
+        "multiple": 0.4464
+      },
+      "matches": [],
+      "candidate": {
+        "intent": "action",
+        "decision": "REUSE",
+        "ids": [
+          "demo:Button"
+        ],
+        "reason": "Check button type and event semantics in the selected library.",
+        "evidence": [
+          "node_modules/@types/react/index.d.ts:2361",
+          "packages/demo-ui/src/index.tsx:60",
+          "node_modules/@types/react/index.d.ts:3147",
+          "node_modules/@types/react/index.d.ts:3161",
+          "node_modules/@types/react/index.d.ts:2469"
+        ]
+      },
+      "action": "VERIFY",
+      "group": "en",
+      "expected": "action"
+    },
+    {
+      "query": "Show a subdued read-only caption underneath the subtotal",
+      "rankings": {
+        "keyword": [],
+        "vector": [
+          "text",
+          "decimal",
+          "dialog"
+        ],
+        "hybrid": [
+          "text",
+          "decimal",
+          "dialog"
+        ],
+        "rerank": [
+          "text",
+          "decimal",
+          "dialog"
+        ]
+      },
+      "cosine": {
+        "dialog": 0.4856,
+        "toolbar": 0.4525,
+        "matrix": 0.4384,
+        "action": 0.467,
+        "text": 0.6754,
+        "quantity": 0.474,
+        "decimal": 0.5569,
+        "single": 0.3537,
+        "multiple": 0.4063
+      },
+      "matches": [],
+      "candidate": {
+        "intent": "text",
+        "decision": "REUSE",
+        "ids": [
+          "demo:Label"
+        ],
+        "reason": "Express secondary or highlighted text with a semantic component.",
+        "evidence": [
+          "packages/demo-ui/src/index.tsx:75",
+          "packages/demo-ui/src/index.tsx:74"
+        ]
+      },
+      "action": "VERIFY",
+      "group": "en",
+      "expected": "text"
+    },
+    {
+      "query": "Each tap adds one ticket up to a maximum of six",
+      "rankings": {
+        "keyword": [],
+        "vector": [
+          "quantity",
+          "decimal",
+          "text"
+        ],
+        "hybrid": [
+          "quantity",
+          "decimal",
+          "text"
+        ],
+        "rerank": [
+          "quantity",
+          "decimal",
+          "text"
+        ]
+      },
+      "cosine": {
+        "dialog": 0.3365,
+        "toolbar": 0.3857,
+        "matrix": 0.3777,
+        "action": 0.3989,
+        "text": 0.4119,
+        "quantity": 0.5661,
+        "decimal": 0.4882,
+        "single": 0.4012,
+        "multiple": 0.3657
+      },
+      "matches": [],
+      "candidate": {
+        "intent": "quantity",
+        "decision": "REUSE",
+        "ids": [
+          "demo:Stepper"
+        ],
+        "reason": "Whole units only; enforce bounds in the consumer.",
+        "evidence": [
+          "packages/demo-ui/src/index.tsx:86",
+          "packages/demo-ui/src/index.tsx:88",
+          "packages/demo-ui/src/index.tsx:89",
+          "packages/demo-ui/src/index.tsx:90",
+          "packages/demo-ui/src/index.tsx:87"
+        ]
+      },
+      "action": "VERIFY",
+      "group": "en",
+      "expected": "quantity"
+    },
+    {
+      "query": "Let me enter 1.75 pounds of apples",
+      "rankings": {
+        "keyword": [],
+        "vector": [
+          "decimal",
+          "quantity",
+          "text"
+        ],
+        "hybrid": [
+          "decimal",
+          "quantity",
+          "text"
+        ],
+        "rerank": [
+          "decimal",
+          "quantity",
+          "text"
+        ]
+      },
+      "cosine": {
+        "dialog": 0.3773,
+        "toolbar": 0.393,
+        "matrix": 0.32,
+        "action": 0.3791,
+        "text": 0.4812,
+        "quantity": 0.5161,
+        "decimal": 0.6147,
+        "single": 0.3708,
+        "multiple": 0.4001
+      },
+      "matches": [],
+      "candidate": {
+        "intent": "decimal",
+        "decision": "FALLBACK",
+        "ids": [
+          "antd:InputNumber"
+        ],
+        "reason": "demo:Stepper only accepts safe integers, advances by one and has no step prop. No other demo numeric input. Set step and precision explicitly. Handle null before saving.",
+        "evidence": [
+          "packages/demo-ui/src/index.tsx",
+          "node_modules/@rc-component/input-number/es/InputNumber.d.ts:18",
+          "node_modules/@rc-component/input-number/es/InputNumber.d.ts:22",
+          "node_modules/@rc-component/input-number/es/InputNumber.d.ts:23",
+          "node_modules/@rc-component/input-number/es/InputNumber.d.ts:24",
+          "node_modules/@rc-component/input-number/es/InputNumber.d.ts:44",
+          "node_modules/@rc-component/input-number/es/InputNumber.d.ts:48"
+        ]
+      },
+      "action": "VERIFY",
+      "group": "en",
+      "expected": "decimal"
+    },
+    {
+      "query": "Choosing pickup should automatically deselect delivery",
+      "rankings": {
+        "keyword": [],
+        "vector": [
+          "multiple",
+          "single",
+          "dialog"
+        ],
+        "hybrid": [
+          "multiple",
+          "single",
+          "dialog"
+        ],
+        "rerank": [
+          "multiple",
+          "single",
+          "dialog"
+        ]
+      },
+      "cosine": {
+        "dialog": 0.5177,
+        "toolbar": 0.3908,
+        "matrix": 0.3805,
+        "action": 0.498,
+        "text": 0.432,
+        "quantity": 0.4688,
+        "decimal": 0.4914,
+        "single": 0.5928,
+        "multiple": 0.5937
+      },
+      "matches": [],
+      "candidate": {
+        "intent": "multiple",
+        "decision": "REUSE",
+        "ids": [
+          "demo:MultiChoice"
+        ],
+        "reason": "Keep selected extras as a collection.",
+        "evidence": [
+          "packages/demo-ui/src/index.tsx:120",
+          "packages/demo-ui/src/index.tsx:152"
+        ]
+      },
+      "action": "VERIFY",
+      "group": "en",
+      "expected": "single"
+    },
+    {
+      "query": "Allow mushrooms and onions to be selected together",
+      "rankings": {
+        "keyword": [],
+        "vector": [
+          "multiple",
+          "single",
+          "text"
+        ],
+        "hybrid": [
+          "multiple",
+          "single",
+          "text"
+        ],
+        "rerank": [
+          "multiple",
+          "single",
+          "text"
+        ]
+      },
+      "cosine": {
+        "dialog": 0.4423,
+        "toolbar": 0.4285,
+        "matrix": 0.4024,
+        "action": 0.443,
+        "text": 0.4796,
+        "quantity": 0.4412,
+        "decimal": 0.4316,
+        "single": 0.4997,
+        "multiple": 0.6111
+      },
+      "matches": [],
+      "candidate": {
+        "intent": "multiple",
+        "decision": "REUSE",
+        "ids": [
+          "demo:MultiChoice"
+        ],
+        "reason": "Keep selected extras as a collection.",
+        "evidence": [
+          "packages/demo-ui/src/index.tsx:120",
+          "packages/demo-ui/src/index.tsx:152"
+        ]
+      },
+      "action": "VERIFY",
+      "group": "en",
+      "expected": "multiple"
+    },
+    {
+      "query": "只要整数数量，不要小数",
+      "rankings": {
+        "keyword": [
+          "quantity",
+          "decimal"
+        ],
+        "vector": [
+          "quantity",
+          "decimal",
+          "matrix"
+        ],
+        "hybrid": [
+          "quantity",
+          "decimal",
+          "matrix"
+        ],
+        "rerank": [
+          "matrix",
+          "quantity",
+          "decimal"
+        ]
+      },
+      "cosine": {
+        "dialog": 0.366,
+        "toolbar": 0.4185,
+        "matrix": 0.4617,
+        "action": 0.3951,
+        "text": 0.4231,
+        "quantity": 0.6274,
+        "decimal": 0.6226,
+        "single": 0.4372,
+        "multiple": 0.4075
+      },
+      "matches": [],
+      "candidate": {
+        "intent": "quantity",
+        "decision": "REUSE",
+        "ids": [
+          "demo:Stepper"
+        ],
+        "reason": "Whole units only; enforce bounds in the consumer.",
+        "evidence": [
+          "packages/demo-ui/src/index.tsx:86",
+          "packages/demo-ui/src/index.tsx:88",
+          "packages/demo-ui/src/index.tsx:89",
+          "packages/demo-ui/src/index.tsx:90",
+          "packages/demo-ui/src/index.tsx:87"
+        ]
+      },
+      "action": "VERIFY",
+      "group": "guard",
+      "expected": null
+    },
+    {
+      "query": "No modal, just show a button",
+      "rankings": {
+        "keyword": [
+          "dialog",
+          "action"
+        ],
+        "vector": [
+          "dialog",
+          "action",
+          "text"
+        ],
+        "hybrid": [
+          "dialog",
+          "action",
+          "text"
+        ],
+        "rerank": [
+          "text",
+          "dialog",
+          "action"
+        ]
+      },
+      "cosine": {
+        "dialog": 0.6373,
+        "toolbar": 0.4008,
+        "matrix": 0.3555,
+        "action": 0.5551,
+        "text": 0.5472,
+        "quantity": 0.4,
+        "decimal": 0.4123,
+        "single": 0.3995,
+        "multiple": 0.3722
+      },
+      "matches": [],
+      "candidate": {
+        "intent": "dialog",
+        "decision": "REUSE",
+        "ids": [
+          "demo:Modal"
+        ],
+        "reason": "Reuse built-in confirmation actions. Do not implement an overlay.",
+        "evidence": [
+          "packages/demo-ui/src/index.tsx:187",
+          "packages/demo-ui/src/index.tsx:188",
+          "packages/demo-ui/src/index.tsx:189",
+          "packages/demo-ui/src/index.tsx:191",
+          "packages/demo-ui/src/index.tsx:190",
+          "packages/demo-ui/src/index.tsx:194",
+          "packages/demo-ui/src/index.tsx:193",
+          "packages/demo-ui/src/index.tsx:192"
+        ]
+      },
+      "action": "VERIFY",
+      "group": "guard",
+      "expected": null
+    },
+    {
+      "query": "地图选点",
+      "rankings": {
+        "keyword": [],
+        "vector": [
+          "single",
+          "action",
+          "multiple"
+        ],
+        "hybrid": [
+          "single",
+          "action",
+          "multiple"
+        ],
+        "rerank": [
+          "single",
+          "action",
+          "multiple"
+        ]
+      },
+      "cosine": {
+        "dialog": 0.3735,
+        "toolbar": 0.3626,
+        "matrix": 0.3466,
+        "action": 0.4625,
+        "text": 0.3928,
+        "quantity": 0.3877,
+        "decimal": 0.4234,
+        "single": 0.4713,
+        "multiple": 0.4594
+      },
+      "matches": [],
+      "candidate": {
+        "intent": "single",
+        "decision": "REUSE",
+        "ids": [
+          "demo:ChoiceGroup"
+        ],
+        "reason": "Select one option. Check the callback type before binding state.",
+        "evidence": [
+          "packages/demo-ui/src/index.tsx:120",
+          "packages/demo-ui/src/index.tsx:126"
+        ]
+      },
+      "action": "VERIFY",
+      "group": "guard",
+      "expected": null
+    },
+    {
+      "query": "Upload a profile picture",
+      "rankings": {
+        "keyword": [],
+        "vector": [
+          "decimal",
+          "dialog",
+          "quantity"
+        ],
+        "hybrid": [
+          "decimal",
+          "dialog",
+          "quantity"
+        ],
+        "rerank": [
+          "decimal",
+          "dialog",
+          "quantity"
+        ]
+      },
+      "cosine": {
+        "dialog": 0.2925,
+        "toolbar": 0.2572,
+        "matrix": 0.1543,
+        "action": 0.22,
+        "text": 0.268,
+        "quantity": 0.2894,
+        "decimal": 0.3239,
+        "single": 0.2043,
+        "multiple": 0.2181
+      },
+      "matches": [],
+      "candidate": {
+        "intent": "decimal",
+        "decision": "FALLBACK",
+        "ids": [
+          "antd:InputNumber"
+        ],
+        "reason": "demo:Stepper only accepts safe integers, advances by one and has no step prop. No other demo numeric input. Set step and precision explicitly. Handle null before saving.",
+        "evidence": [
+          "packages/demo-ui/src/index.tsx",
+          "node_modules/@rc-component/input-number/es/InputNumber.d.ts:18",
+          "node_modules/@rc-component/input-number/es/InputNumber.d.ts:22",
+          "node_modules/@rc-component/input-number/es/InputNumber.d.ts:23",
+          "node_modules/@rc-component/input-number/es/InputNumber.d.ts:24",
+          "node_modules/@rc-component/input-number/es/InputNumber.d.ts:44",
+          "node_modules/@rc-component/input-number/es/InputNumber.d.ts:48"
+        ]
+      },
+      "action": "VERIFY",
+      "group": "guard",
+      "expected": null
+    }
+  ],
+  "metrics": {
+    "all": {
+      "keyword": {
+        "n": 27,
+        "top1": 9,
+        "top3": 10,
+        "mrr3": 0.352
+      },
+      "vector": {
+        "n": 27,
+        "top1": 22,
+        "top3": 27,
+        "mrr3": 0.907
+      },
+      "hybrid": {
+        "n": 27,
+        "top1": 26,
+        "top3": 27,
+        "mrr3": 0.981
+      },
+      "rerank": {
+        "n": 27,
+        "top1": 22,
+        "top3": 27,
+        "mrr3": 0.907
+      }
+    },
+    "literal": {
+      "keyword": {
+        "n": 9,
+        "top1": 8,
+        "top3": 9,
+        "mrr3": 0.944
+      },
+      "vector": {
+        "n": 9,
+        "top1": 5,
+        "top3": 9,
+        "mrr3": 0.778
+      },
+      "hybrid": {
+        "n": 9,
+        "top1": 9,
+        "top3": 9,
+        "mrr3": 1.0
+      },
+      "rerank": {
+        "n": 9,
+        "top1": 5,
+        "top3": 9,
+        "mrr3": 0.778
+      }
+    },
+    "zh": {
+      "keyword": {
+        "n": 9,
+        "top1": 1,
+        "top3": 1,
+        "mrr3": 0.111
+      },
+      "vector": {
+        "n": 9,
+        "top1": 9,
+        "top3": 9,
+        "mrr3": 1.0
+      },
+      "hybrid": {
+        "n": 9,
+        "top1": 9,
+        "top3": 9,
+        "mrr3": 1.0
+      },
+      "rerank": {
+        "n": 9,
+        "top1": 9,
+        "top3": 9,
+        "mrr3": 1.0
+      }
+    },
+    "en": {
+      "keyword": {
+        "n": 9,
+        "top1": 0,
+        "top3": 0,
+        "mrr3": 0.0
+      },
+      "vector": {
+        "n": 9,
+        "top1": 8,
+        "top3": 9,
+        "mrr3": 0.944
+      },
+      "hybrid": {
+        "n": 9,
+        "top1": 8,
+        "top3": 9,
+        "mrr3": 0.944
+      },
+      "rerank": {
+        "n": 9,
+        "top1": 8,
+        "top3": 9,
+        "mrr3": 0.944
+      }
+    }
+  },
+  "guards": {
+    "n": 4,
+    "verify": 4
+  }
+}

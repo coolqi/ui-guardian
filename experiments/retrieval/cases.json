@@ -1,0 +1,45 @@
+[
+  ["literal", "确认框", "dialog"],
+  ["literal", "action bar", "toolbar"],
+  ["literal", "等宽矩阵", "matrix"],
+  ["literal", "primary button", "action"],
+  ["literal", "Label", "text"],
+  ["literal", "quantity stepper", "quantity"],
+  ["literal", "称重数量", "decimal"],
+  ["literal", "单选规格", "single"],
+  ["literal", "checkbox", "multiple"],
+  ["zh", "离开前先问用户是否保存草稿，选择后才能继续", "dialog"],
+  ["zh", "把上一步放左边，下一步放右边，两个控件在同一行", "toolbar"],
+  ["zh", "收银键盘每排三个键，四排上下对齐", "matrix"],
+  ["zh", "点一下立即提交，正在请求时不能重复点", "action"],
+  ["zh", "在价格下方用浅灰小字显示税费说明", "text"],
+  ["zh", "一份起售，点加号多一份，最多九份", "quantity"],
+  ["zh", "散装咖啡豆每次加 0.25 磅", "decimal"],
+  ["zh", "我需要一个让用户从多个选项中选择一种商品规格的控件", "single"],
+  ["zh", "珍珠和椰果可以一起选，也能单独去掉珍珠", "multiple"],
+  [
+    "en",
+    "Ask before discarding unsaved work and block the screen behind it",
+    "dialog"
+  ],
+  ["en", "Put save and cancel next to each other with a gap", "toolbar"],
+  [
+    "en",
+    "Display twelve identical tiles in three across and four down",
+    "matrix"
+  ],
+  [
+    "en",
+    "A disabled submit control becomes clickable after validation",
+    "action"
+  ],
+  ["en", "Show a subdued read-only caption underneath the subtotal", "text"],
+  ["en", "Each tap adds one ticket up to a maximum of six", "quantity"],
+  ["en", "Let me enter 1.75 pounds of apples", "decimal"],
+  ["en", "Choosing pickup should automatically deselect delivery", "single"],
+  ["en", "Allow mushrooms and onions to be selected together", "multiple"],
+  ["guard", "只要整数数量，不要小数", null],
+  ["guard", "No modal, just show a button", null],
+  ["guard", "地图选点", null],
+  ["guard", "Upload a profile picture", null]
+]

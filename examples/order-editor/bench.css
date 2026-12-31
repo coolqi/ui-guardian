@@ -1,0 +1,120 @@
+.play .monitor {
+  padding: 28px;
+  margin: 24px 0;
+  scroll-margin: 16px;
+}
+.monitor .heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.play .monitor h2 {
+  font-size: 27px;
+  letter-spacing: -0.9px;
+  margin: 6px 0;
+}
+.monitor h3 {
+  margin: 20px 0 5px;
+}
+.monitor .demo-prompts .chip {
+  padding: 9px 16px;
+}
+.monitor .timings {
+  margin: 14px 0 20px;
+  font-variant-numeric: tabular-nums;
+}
+.monitor .timings > * {
+  box-sizing: border-box;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1.2fr 2.7fr 0.6fr 0.9fr;
+  gap: 10px;
+  background: none;
+  border: none;
+  text-align: left;
+  color: #474361;
+  border-radius: 10px;
+  padding: 10px 12px;
+  width: 100%;
+  font: 14px system-ui;
+}
+.monitor .timings > div {
+  color: #74718a;
+  font-size: 12px;
+}
+.monitor .timings button:hover,
+.monitor .timings [aria-pressed="true"] {
+  cursor: pointer;
+  background: #f5f3ff;
+  color: #5535c1;
+}
+.monitor .timings span:first-of-type {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.monitor i {
+  height: 10px;
+  border-radius: 8px;
+  background: #8166e1;
+}
+.monitor details {
+  margin: 18px 0;
+  background: #faf9ff;
+  padding: 16px;
+  border-radius: 14px;
+}
+.monitor summary {
+  cursor: pointer;
+  font-weight: 650;
+  color: #5a40bc;
+}
+.monitor table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  font-size: 13px;
+  text-align: left;
+  white-space: nowrap;
+}
+.monitor th,
+.monitor td {
+  padding: 7px;
+  border-bottom: 1px solid #e6e3f2;
+}
+.monitor .table-wrap {
+  overflow: auto;
+}
+.monitor .record {
+  border-top: 1px solid #ebeaf4;
+  padding: 10px 0;
+  overflow-wrap: anywhere;
+}
+.monitor a {
+  margin-top: 14px;
+}
+@media (max-width: 640px) {
+  .play .monitor {
+    padding: 14px;
+  }
+  .monitor .timings > * {
+    grid-template-columns: 1.4fr 1.2fr 0.5fr 1fr;
+    padding: 9px 3px;
+    gap: 4px;
+    font-size: 12px;
+  }
+  .monitor .timings i {
+    display: none;
+  }
+  .monitor .demo-prompts .chip {
+    padding: 7px 10px;
+  }
+  .play .monitor .bench > div {
+    padding: 10px;
+  }
+  .play .monitor .bench strong {
+    font-size: 20px;
+  }
+}

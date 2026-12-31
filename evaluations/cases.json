@@ -1,0 +1,21 @@
+[
+  { "query": "Confirm dialog", "expected": ["demo:Modal"] },
+  { "query": "工具栏和等宽矩阵", "expected": ["demo:Flex", "demo:Grid"] },
+  {
+    "query": "商品规格和加料弹窗，数量和底部操作栏",
+    "expected": [
+      "demo:Modal",
+      "demo:ChoiceGroup",
+      "demo:MultiChoice",
+      "demo:Stepper",
+      "demo:Flex"
+    ]
+  },
+  {
+    "query": "Weight in kg · quantity dialog",
+    "expected": ["demo:Modal", "antd:InputNumber"]
+  },
+  { "query": "地图选点", "expected": [] },
+  { "query": "Grid", "library": "antd", "expected": ["antd:Row", "antd:Col"] },
+  { "query": "称重数量", "library": "demo", "expected": [] }
+]

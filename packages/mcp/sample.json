@@ -1,0 +1,406 @@
+[
+  {
+    "name": "search_components",
+    "args": {
+      "query": "弹窗"
+    },
+    "result": {
+      "matches": [
+        {
+          "id": "demo:Modal",
+          "version": "0.1.0",
+          "props": [
+            "title",
+            "open",
+            "children",
+            "onConfirm",
+            "onCancel",
+            "danger",
+            "confirmText",
+            "cancelText"
+          ]
+        },
+        {
+          "id": "antd:Modal",
+          "version": "6.7.5",
+          "props": [
+            "open",
+            "title",
+            "onOk",
+            "onCancel",
+            "okText",
+            "cancelText",
+            "footer",
+            "children"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "inspect_component",
+    "args": {
+      "id": "demo:Modal"
+    },
+    "result": {
+      "id": "demo:Modal",
+      "library": "demo",
+      "component": "Modal",
+      "name": "@ui-guardian/demo-ui",
+      "version": "0.1.0",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "evidence": "packages/demo-ui/src/index.tsx:187"
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": true,
+          "evidence": "packages/demo-ui/src/index.tsx:188"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "evidence": "packages/demo-ui/src/index.tsx:189"
+        },
+        {
+          "name": "onConfirm",
+          "type": "() => void",
+          "required": true,
+          "evidence": "packages/demo-ui/src/index.tsx:191"
+        },
+        {
+          "name": "onCancel",
+          "type": "() => void",
+          "required": true,
+          "evidence": "packages/demo-ui/src/index.tsx:190"
+        },
+        {
+          "name": "danger",
+          "type": "boolean | undefined",
+          "required": false,
+          "evidence": "packages/demo-ui/src/index.tsx:194"
+        },
+        {
+          "name": "confirmText",
+          "type": "string | undefined",
+          "required": false,
+          "evidence": "packages/demo-ui/src/index.tsx:193"
+        },
+        {
+          "name": "cancelText",
+          "type": "string | undefined",
+          "required": false,
+          "evidence": "packages/demo-ui/src/index.tsx:192"
+        }
+      ]
+    }
+  },
+  {
+    "name": "verify_props",
+    "args": {
+      "id": "demo:Modal",
+      "props": [
+        "onConfirm",
+        "onOk"
+      ]
+    },
+    "result": {
+      "id": "demo:Modal",
+      "version": "0.1.0",
+      "checks": [
+        {
+          "prop": "onConfirm",
+          "status": "INDEXED",
+          "fact": {
+            "name": "onConfirm",
+            "type": "() => void",
+            "required": true,
+            "evidence": "packages/demo-ui/src/index.tsx:191"
+          }
+        },
+        {
+          "prop": "onOk",
+          "status": "NOT_DECLARED",
+          "fact": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "plan_component_reuse",
+    "args": {
+      "query": "确认弹窗"
+    },
+    "result": {
+      "query": "确认弹窗",
+      "mode": "mixed",
+      "required": [
+        "dialog"
+      ],
+      "negated": false,
+      "options": [
+        {
+          "intent": "dialog",
+          "decision": "REUSE",
+          "reason": "Reuse built-in confirmation actions. Do not implement an overlay.",
+          "ids": [
+            "demo:Modal"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "ref": "E1",
+          "id": "demo:Modal",
+          "version": "0.1.0",
+          "props": [
+            {
+              "name": "title",
+              "type": "string",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:187"
+            },
+            {
+              "name": "open",
+              "type": "boolean",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:188"
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:189"
+            },
+            {
+              "name": "onConfirm",
+              "type": "() => void",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:191"
+            },
+            {
+              "name": "onCancel",
+              "type": "() => void",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:190"
+            },
+            {
+              "name": "danger",
+              "type": "boolean | undefined",
+              "required": false,
+              "evidence": "packages/demo-ui/src/index.tsx:194"
+            },
+            {
+              "name": "confirmText",
+              "type": "string | undefined",
+              "required": false,
+              "evidence": "packages/demo-ui/src/index.tsx:193"
+            },
+            {
+              "name": "cancelText",
+              "type": "string | undefined",
+              "required": false,
+              "evidence": "packages/demo-ui/src/index.tsx:192"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "intent": "dialog",
+          "keywords": [
+            "弹窗"
+          ],
+          "candidates": [
+            "demo:Modal",
+            "antd:Modal"
+          ],
+          "selected": true
+        }
+      ],
+      "decisions": [
+        {
+          "intent": "dialog",
+          "decision": "REUSE",
+          "ids": [
+            "demo:Modal"
+          ],
+          "reason": "Reuse built-in confirmation actions. Do not implement an overlay.",
+          "evidence": [
+            "packages/demo-ui/src/index.tsx:187",
+            "packages/demo-ui/src/index.tsx:188",
+            "packages/demo-ui/src/index.tsx:189",
+            "packages/demo-ui/src/index.tsx:191",
+            "packages/demo-ui/src/index.tsx:190",
+            "packages/demo-ui/src/index.tsx:194",
+            "packages/demo-ui/src/index.tsx:193",
+            "packages/demo-ui/src/index.tsx:192"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "validate_proposal",
+    "args": {
+      "query": "确认弹窗",
+      "proposal": {
+        "reason": "Reuse a confirmation dialog",
+        "uses": [
+          {
+            "intent": "dialog",
+            "id": "demo:Modal",
+            "ref": "E1",
+            "props": [
+              "title",
+              "open",
+              "children",
+              "onConfirm",
+              "onCancel"
+            ]
+          }
+        ]
+      }
+    },
+    "result": {
+      "status": "CONTRACT_OK",
+      "issues": [],
+      "verified": [
+        {
+          "intent": "dialog",
+          "id": "demo:Modal",
+          "version": "0.1.0",
+          "decision": "REUSE",
+          "ref": "E1",
+          "props": [
+            {
+              "name": "title",
+              "type": "string",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:187"
+            },
+            {
+              "name": "open",
+              "type": "boolean",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:188"
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:189"
+            },
+            {
+              "name": "onConfirm",
+              "type": "() => void",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:191"
+            },
+            {
+              "name": "onCancel",
+              "type": "() => void",
+              "required": true,
+              "evidence": "packages/demo-ui/src/index.tsx:190"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "validate_proposal",
+    "args": {
+      "query": "确认弹窗",
+      "proposal": {
+        "reason": "Reuse a confirmation dialog",
+        "uses": [
+          {
+            "intent": "dialog",
+            "id": "demo:Modal",
+            "ref": "E1",
+            "props": [
+              "title",
+              "open",
+              "children",
+              "onConfirm",
+              "onCancel",
+              "onOk"
+            ]
+          }
+        ]
+      }
+    },
+    "result": {
+      "status": "REJECTED",
+      "issues": [
+        "UNDECLARED_PROP: demo:Modal.onOk"
+      ],
+      "verified": []
+    }
+  },
+  {
+    "name": "search_semantic",
+    "args": {
+      "query": "散装咖啡豆每次加 0.25 磅"
+    },
+    "result": {
+      "model": "qwen3-embedding:0.6b",
+      "dimension": 1024,
+      "query": "散装咖啡豆每次加 0.25 磅",
+      "rankings": {
+        "keyword": [],
+        "vector": [
+          "decimal",
+          "quantity",
+          "multiple"
+        ],
+        "hybrid": [
+          "decimal",
+          "quantity",
+          "multiple"
+        ],
+        "rerank": [
+          "decimal",
+          "quantity",
+          "multiple"
+        ]
+      },
+      "cosine": {
+        "dialog": 0.2158,
+        "toolbar": 0.266,
+        "matrix": 0.2692,
+        "action": 0.2128,
+        "text": 0.2547,
+        "quantity": 0.3794,
+        "decimal": 0.4361,
+        "single": 0.2754,
+        "multiple": 0.3061
+      },
+      "matches": [],
+      "candidate": {
+        "intent": "decimal",
+        "decision": "FALLBACK",
+        "ids": [
+          "antd:InputNumber"
+        ],
+        "reason": "demo:Stepper only accepts safe integers, advances by one and has no step prop. No other demo numeric input. Set step and precision explicitly. Handle null before saving.",
+        "evidence": [
+          "packages/demo-ui/src/index.tsx",
+          "node_modules/@rc-component/input-number/es/InputNumber.d.ts:18",
+          "node_modules/@rc-component/input-number/es/InputNumber.d.ts:22",
+          "node_modules/@rc-component/input-number/es/InputNumber.d.ts:23",
+          "node_modules/@rc-component/input-number/es/InputNumber.d.ts:24",
+          "node_modules/@rc-component/input-number/es/InputNumber.d.ts:44",
+          "node_modules/@rc-component/input-number/es/InputNumber.d.ts:48"
+        ]
+      },
+      "action": "VERIFY"
+    }
+  }
+]

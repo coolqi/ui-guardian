@@ -1,0 +1,130 @@
+.ug-button,
+.ug-group,
+.ug-dialog,
+.ug-label,
+.ug-step {
+  font:
+    500 14px/1.5 system-ui,
+    sans-serif;
+  color: #232238;
+  box-sizing: border-box;
+}
+.ug-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  cursor: pointer;
+  border: 1px solid #dfdeea;
+  background: #fff;
+  border-radius: 10px;
+  padding: 8px 15px;
+  font-weight: 600;
+  transition: background 0.15s;
+}
+.ug-button.primary {
+  background: #6143db;
+  border-color: transparent;
+  color: white;
+}
+.ug-button.danger {
+  background: #bc3143;
+  color: white;
+}
+.ug-button.text {
+  border-color: transparent;
+  background: transparent;
+  color: #5940c7;
+}
+.ug-button:hover:not(:disabled) {
+  filter: brightness(0.95);
+}
+.ug-button.text:hover {
+  background: #f2efff;
+}
+.ug-button:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+.ug-button:focus-visible,
+.ug-group label:focus-within {
+  outline: 3px solid #9180ff;
+  outline-offset: 2px;
+}
+.ug-label.muted {
+  color: #6b6b80;
+}
+.ug-label.accent {
+  color: #6041cc;
+  font-weight: 650;
+}
+.ug-step {
+  border: 1px solid #deddea;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 11px;
+}
+.ug-step b {
+  min-width: 28px;
+  text-align: center;
+}
+.ug-step .ug-button {
+  font-size: 19px;
+  padding: 3px;
+  width: 40px;
+}
+.ug-group {
+  min-width: 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.ug-group legend {
+  padding: 0;
+  margin-bottom: 9px;
+  font-weight: 650;
+}
+.ug-group label {
+  border: 1px solid #dfdeea;
+  padding: 11px 8px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.ug-group input {
+  accent-color: #6143db;
+  flex: none;
+  margin: 0;
+}
+.ug-group label:has(:checked) {
+  background: #f4f1ff;
+  border-color: #8268eb;
+  color: #4c32af;
+}
+.ug-dialog {
+  width: min(460px, 94vw);
+  max-height: 92dvh;
+  border: none;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 30px 90px #18163730;
+}
+.ug-dialog::backdrop {
+  background: #19173373;
+  backdrop-filter: blur(4px);
+}
+.ug-dialog h2 {
+  font-size: 22px;
+  margin: 0 0 22px;
+  letter-spacing: -0.6px;
+}
+.ug-dialog footer {
+  border-top: 1px solid #eeeef3;
+  padding-top: 18px;
+  margin-top: 24px;
+}

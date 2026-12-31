@@ -1,0 +1,131 @@
+{
+  "source": "Saved proposals + live local repair",
+  "model": "qwen3:4b",
+  "results": [
+    {
+      "query": "确认弹窗，支持取消和确认",
+      "stop": "PASSED",
+      "attempts": 0,
+      "events": [
+        {
+          "round": 0,
+          "status": "CONTRACT_OK",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "query": "商品规格和加料弹窗，数量和底部操作栏",
+      "stop": "PASSED",
+      "attempts": 0,
+      "events": [
+        {
+          "round": 0,
+          "status": "CONTRACT_OK",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "query": "称重数量弹窗，允许每次增加 0.25 kg",
+      "stop": "CORRECTED",
+      "attempts": 1,
+      "events": [
+        {
+          "round": 0,
+          "status": "REJECTED",
+          "issues": [
+            "UNDECLARED_PROP: demo:Modal.on:Cancel",
+            "MISSING_REQUIRED: demo:Modal.onCancel"
+          ],
+          "tool": {
+            "attempt": 1,
+            "repairs": [
+              {
+                "ref": "E1",
+                "id": "demo:Modal",
+                "invalid": "on:Cancel",
+                "choices": [
+                  {
+                    "name": "onCancel",
+                    "type": "() => void",
+                    "required": true,
+                    "evidence": "packages/demo-ui/src/index.tsx:190"
+                  }
+                ]
+              }
+            ]
+          },
+          "response": [
+            "onCancel"
+          ]
+        },
+        {
+          "round": 1,
+          "status": "CONTRACT_OK",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "query": "散装咖啡豆每次加 0.25 磅",
+      "stop": "REVIEW",
+      "attempts": 0,
+      "events": [
+        {
+          "round": 0,
+          "status": "VERIFY",
+          "issues": [
+            "SEMANTIC_ONLY",
+            "UNCONFIRMED_INTENT"
+          ]
+        }
+      ]
+    },
+    {
+      "query": "Choosing pickup should automatically deselect delivery",
+      "stop": "REVIEW",
+      "attempts": 0,
+      "events": [
+        {
+          "round": 0,
+          "status": "VERIFY",
+          "issues": [
+            "SEMANTIC_ONLY",
+            "UNCONFIRMED_INTENT"
+          ]
+        }
+      ]
+    },
+    {
+      "query": "只要整数数量，不要小数",
+      "stop": "REVIEW",
+      "attempts": 0,
+      "events": [
+        {
+          "round": 0,
+          "status": "VERIFY",
+          "issues": [
+            "ABSTAINED",
+            "NEGATED_CONSTRAINT"
+          ]
+        }
+      ]
+    },
+    {
+      "query": "地图选点",
+      "stop": "REVIEW",
+      "attempts": 0,
+      "events": [
+        {
+          "round": 0,
+          "status": "VERIFY",
+          "issues": [
+            "SEMANTIC_ONLY",
+            "UNCONFIRMED_INTENT"
+          ]
+        }
+      ]
+    }
+  ]
+}

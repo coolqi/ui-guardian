@@ -1,0 +1,219 @@
+{
+  "source": "synthetic fixtures",
+  "model": "qwen3:4b",
+  "scanned": 6,
+  "skipped": [],
+  "findings": [
+    {
+      "file": "Confirm.tsx",
+      "line": 2,
+      "intent": "dialog",
+      "signal": "Custom dialog surface",
+      "snippet": "<div className=\"modal-overlay\" role=\"dialog\">\n    <h2>Remove item?</h2>\n    <button onClick={cancel}>Cancel</button>\n    <button onClick={save}>Remove</button>\n  </div>",
+      "component": {
+        "ref": "E1",
+        "id": "demo:Modal",
+        "version": "0.1.0",
+        "props": [
+          {
+            "name": "title",
+            "type": "string",
+            "required": true,
+            "evidence": "packages/demo-ui/src/index.tsx:187"
+          },
+          {
+            "name": "open",
+            "type": "boolean",
+            "required": true,
+            "evidence": "packages/demo-ui/src/index.tsx:188"
+          },
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "required": true,
+            "evidence": "packages/demo-ui/src/index.tsx:189"
+          },
+          {
+            "name": "onConfirm",
+            "type": "() => void",
+            "required": true,
+            "evidence": "packages/demo-ui/src/index.tsx:191"
+          },
+          {
+            "name": "onCancel",
+            "type": "() => void",
+            "required": true,
+            "evidence": "packages/demo-ui/src/index.tsx:190"
+          },
+          {
+            "name": "danger",
+            "type": "boolean | undefined",
+            "required": false,
+            "evidence": "packages/demo-ui/src/index.tsx:194"
+          },
+          {
+            "name": "confirmText",
+            "type": "string | undefined",
+            "required": false,
+            "evidence": "packages/demo-ui/src/index.tsx:193"
+          },
+          {
+            "name": "cancelText",
+            "type": "string | undefined",
+            "required": false,
+            "evidence": "packages/demo-ui/src/index.tsx:192"
+          }
+        ]
+      },
+      "verdict": "REUSE",
+      "reason": "Consider Modal. Verify title, dismiss actions, focus return and keyboard behavior manually.",
+      "props": [
+        "title",
+        "open",
+        "children",
+        "onConfirm",
+        "onCancel",
+        "danger",
+        "confirmText",
+        "cancelText"
+      ],
+      "modelNote": "Title and buttons confirmed; focus/keyboard preserved per constraints"
+    },
+    {
+      "file": "Actions.tsx",
+      "line": 2,
+      "intent": "toolbar",
+      "signal": "Inline flex with gap and alignment",
+      "snippet": "<div style={{display:\"flex\", gap:12, justifyContent:\"space-between\"}}>\n    <Button>Back</Button><Button>Save</Button>\n  </div>",
+      "component": {
+        "ref": "E1",
+        "id": "demo:Flex",
+        "version": "0.1.0",
+        "props": [
+          {
+            "name": "align",
+            "type": "\"start\" | \"center\" | \"end\" | \"stretch\" | undefined",
+            "required": false,
+            "evidence": "packages/demo-ui/src/index.tsx:18"
+          },
+          {
+            "name": "justify",
+            "type": "\"start\" | \"center\" | \"end\" | \"space-between\" | undefined",
+            "required": false,
+            "evidence": "packages/demo-ui/src/index.tsx:19"
+          },
+          {
+            "name": "gap",
+            "type": "number | undefined",
+            "required": false,
+            "evidence": "packages/demo-ui/src/index.tsx:8"
+          },
+          {
+            "name": "vertical",
+            "type": "boolean | undefined",
+            "required": false,
+            "evidence": "packages/demo-ui/src/index.tsx:17"
+          },
+          {
+            "name": "wrap",
+            "type": "boolean | undefined",
+            "required": false,
+            "evidence": "packages/demo-ui/src/index.tsx:20"
+          },
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "required": true,
+            "evidence": "packages/demo-ui/src/index.tsx:8"
+          }
+        ]
+      },
+      "verdict": "REUSE",
+      "reason": "Compare gap and alignment with Flex. Check default alignment and wrapping before replacing.",
+      "props": [
+        "align",
+        "justify",
+        "gap",
+        "vertical",
+        "wrap"
+      ],
+      "modelNote": "The snippet uses flex properties align, justify, gap, wrap, and vertical, matching the component's props and constraints."
+    },
+    {
+      "file": "Options.tsx",
+      "line": 2,
+      "intent": "matrix",
+      "signal": "Explicit grid tracks",
+      "snippet": "<div style={{display:\"grid\",gridTemplateColumns:\"repeat(3, 1fr)\",gap:8}}>\n    {options.map(renderOption)}\n  </div>",
+      "component": {
+        "ref": "E1",
+        "id": "demo:Grid",
+        "version": "0.1.0",
+        "props": [
+          {
+            "name": "columns",
+            "type": "number | undefined",
+            "required": false,
+            "evidence": "packages/demo-ui/src/index.tsx:41"
+          },
+          {
+            "name": "gap",
+            "type": "number | undefined",
+            "required": false,
+            "evidence": "packages/demo-ui/src/index.tsx:8"
+          },
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "required": true,
+            "evidence": "packages/demo-ui/src/index.tsx:8"
+          }
+        ]
+      },
+      "verdict": "REUSE",
+      "reason": "Compare equal tracks with Grid.columns. Preserve the original gap and responsive behavior.",
+      "props": [
+        "columns",
+        "gap"
+      ],
+      "modelNote": "Local Grid requires equal columns with numeric gap; snippet uses 3 equal columns and 8px gap, matching constraints"
+    },
+    {
+      "file": "CustomTracks.tsx",
+      "line": 2,
+      "intent": "matrix",
+      "signal": "Explicit grid tracks",
+      "snippet": "<div style={{display:\"grid\",gridTemplateColumns:\"160px 1fr 2fr\"}}>\n    <Sidebar/><Items/><Details/>\n  </div>",
+      "constraint": "KEEP",
+      "component": {
+        "ref": "E1",
+        "id": "demo:Grid",
+        "version": "0.1.0",
+        "props": [
+          {
+            "name": "columns",
+            "type": "number | undefined",
+            "required": false,
+            "evidence": "packages/demo-ui/src/index.tsx:41"
+          },
+          {
+            "name": "gap",
+            "type": "number | undefined",
+            "required": false,
+            "evidence": "packages/demo-ui/src/index.tsx:8"
+          },
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "required": true,
+            "evidence": "packages/demo-ui/src/index.tsx:8"
+          }
+        ]
+      },
+      "verdict": "KEEP",
+      "reason": "Preserve the original grid tracks: the demo Grid exposes only equal columns.",
+      "props": [],
+      "modelNote": "Local Grid requires equal columns with numeric gap; asymmetric tracks not supported"
+    }
+  ]
+}
