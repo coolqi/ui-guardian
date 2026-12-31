@@ -11,13 +11,17 @@
 The browser shows examples. To check **your** installed libraries, run the local CLI in a trusted React project with Node 22.14+:
 
 ```sh
-npm install -D https://coolqi.github.io/ui-guardian/ui-guardian-project-cli-0.2.0.tgz
+npm install -D https://coolqi.github.io/ui-guardian/ui-guardian-0.3.0.tgz
 npx --no-install ui-guardian init --dry-run
-npx --no-install ui-guardian init --codex
+npx --no-install ui-guardian init --assistants codex
+npx --no-install ui-guardian doctor
 npx --no-install ui-guardian search Modal
 ```
 
-The preview lists likely libraries. Use `--libraries @team/ui,antd` with your actual package names to set priority. The optional Codex setup adds a project Skill and MCP server. The playground, benchmarks and JSX review below still use the bundled catalog.
+The preview lists likely libraries. Use `--libraries @team/ui,antd` with your actual package names to set priority. The optional Codex setup adds a project Skill and MCP server. The playground, benchmarks and repository-level npm run review use the bundled catalog. The project CLI uses your local index.
+
+
+**Project CLI 0.3.0:** Run `npx --no-install ui-guardian init` without flags for an interactive wizard. Choose Codex, Claude Code or Cursor. Use `review --staged` for project-specific JSX candidates, `refresh` to update and `uninstall --dry-run` to preview cleanup. [Guide](docs/onboarding.md) · [Download tarball](https://coolqi.github.io/ui-guardian/ui-guardian-0.3.0.tgz)
 
 ![Unequal tracks versus the shared Grid](docs/media/overview.png)
 

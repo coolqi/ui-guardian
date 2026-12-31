@@ -244,3 +244,18 @@
     font-size: 12px;
   }
 }
+.ug-setup .assistant-tabs {
+  padding: 10px 0;
+  margin-bottom: 12px;
+}
+.ug-setup details {
+  margin-top: 22px;
+}
+.ug-setup summary {
+  cursor: pointer;
+  color: #5132c4;
+  font-weight: 600;
+}
+.ug-setup .setup-code + .setup-code {
+  margin-top: 10px;
+}

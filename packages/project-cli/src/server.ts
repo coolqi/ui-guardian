@@ -6,7 +6,7 @@ import type { Index } from "./indexer.js";
 export async function serve(load: () => Index) {
   const server = new McpServer({
     name: "ui-guardian-project",
-    version: "0.2.0",
+    version: "0.3.0",
   });
   const annotations = {
     readOnlyHint: true,

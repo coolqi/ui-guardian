@@ -27,7 +27,12 @@ function fixture() {
   write(
     "package.json",
     JSON.stringify({
-      dependencies: { antd: "1", "@team/ui": "2", react: "19" },
+      dependencies: {
+        "ui-guardian": "0.3.0",
+        antd: "1",
+        "@team/ui": "2",
+        react: "19",
+      },
     }),
   );
   for (const name of ["antd", "@team/ui"]) {
@@ -146,3 +151,47 @@ it("dry-run, refresh, non-destructive Codex setup and real stdio calls", async (
     await client.close();
   }
 }, 30000);
+
+it("checks three integrations, reviews a staged project dialog, detects drift and preserves edited files", () => {
+  const { root, write } = fixture();
+  const script = resolve("packages/project-cli/dist/cli.js");
+  const run = (...args: string[]) =>
+    JSON.parse(
+      execFileSync(process.execPath, [script, ...args], {
+        cwd: root,
+        encoding: "utf8",
+        stdio: "pipe",
+      }),
+    );
+  const git = (...args: string[]) => execFileSync("git", args, { cwd: root });
+  git("init", "-q");
+  write("view.tsx", '<div role="dialog">Confirm</div>');
+  git("add", "view.tsx");
+  write("view.tsx", "<p>updated after staging</p>");
+  run("init", "--assistants", "codex,claude,cursor");
+  const doctor = run("doctor");
+  expect(doctor).toMatchObject({ ok: true, mcp: true, current: true });
+  expect(doctor.integrations).toHaveLength(3);
+  expect(
+    run("review", "--staged").findings[0].candidates.map(
+      (c: { id: string }) => c.id,
+    ),
+  ).toEqual(["@team/ui:Modal", "antd:Modal"]);
+  expect(run("review").findings).toEqual([]);
+  write(
+    "node_modules/@team/ui/dialog.d.ts",
+    "interface ReactElement {}\nexport declare function Modal(props:{custom:boolean}):ReactElement;",
+  );
+  expect(() => run("review", "--staged")).toThrow();
+  run("refresh");
+  write(".cursor/mcp.json", "user edit");
+  run("refresh");
+  expect(run("uninstall", "--dry-run").preserve).toContain(".cursor/mcp.json");
+  expect(existsSync(join(root, ".mcp.json"))).toBe(true);
+  run("uninstall");
+  expect(existsSync(join(root, ".mcp.json"))).toBe(false);
+  expect(readFileSync(join(root, ".cursor/mcp.json"), "utf8")).toBe(
+    "user edit",
+  );
+  expect(existsSync(join(root, ".ui-guardian/index.json"))).toBe(false);
+}, 45000);

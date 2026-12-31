@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Check, Copy } from "lucide-react";
-const pkg =
-  "https://coolqi.github.io/ui-guardian/ui-guardian-project-cli-0.2.0.tgz";
+const pkg = "https://coolqi.github.io/ui-guardian/ui-guardian-0.3.0.tgz";
 function Snippet({ text, zh }: { text: string; zh: boolean }) {
   const [state, set] = useState("idle");
   return (
@@ -36,6 +35,7 @@ function Snippet({ text, zh }: { text: string; zh: boolean }) {
 export function Setup() {
   const [zh, language] = useState(() => navigator.language.startsWith("zh"));
   const [mode, choose] = useState(0);
+  const [assistant, pick] = useState("codex");
   const t = (en: string, cn: string) => (zh ? cn : en);
   const libs = [
     "",
@@ -46,7 +46,7 @@ export function Setup() {
     <section className="ug-home ug-setup" lang={zh ? "zh-CN" : "en"}>
       <div className="kicker">
         <span />
-        PROJECT CLI · 0.2.0
+        PROJECT CLI · 0.3.0
         <button className="ug-lang" onClick={() => language(!zh)}>
           {zh ? "English" : "中文"}
         </button>
@@ -95,38 +95,82 @@ export function Setup() {
             zh={zh}
             text={`npm install -D ${pkg}\nnpx --no-install ui-guardian init${libs} --dry-run`}
           />
-          <h2>
-            {t(
-              "2. Index locally and connect Codex",
-              "2. 生成本地索引并接入 Codex",
-            )}
-          </h2>
+          <h2>{t("2. Connect your assistant", "2. 选择编码助手")}</h2>
+          <div className="ug-tabs assistant-tabs">
+            {Object.entries({
+              codex: "Codex",
+              claude: "Claude Code",
+              cursor: "Cursor",
+              none: "CLI only",
+            }).map(([key, name]) => (
+              <button
+                key={key}
+                onClick={() => pick(key)}
+                aria-pressed={assistant === key}
+              >
+                {name}
+              </button>
+            ))}
+          </div>
           <p>
             {t(
-              "Writes .ui-guardian/, a project Skill and MCP settings. Existing settings are preserved; merge the snippet manually if prompted.",
-              "写入 .ui-guardian/ 索引、项目 Skill 和 MCP 配置。不会覆盖已有配置；如有提示，需手动合并配置片段。",
+              "Doctor checks your index and calls the local MCP tools. Existing editor files are preserved. For a guided setup instead, run npx --no-install ui-guardian init in a terminal.",
+              "doctor 会核对索引并调用本地 MCP 工具。已有编辑器配置不会被覆盖。如需交互式引导，可在终端直接运行 npx --no-install ui-guardian init。",
             )}
           </p>
           <Snippet
-            key={"save" + mode}
+            key={"save" + mode + assistant}
             zh={zh}
-            text={`npx --no-install ui-guardian init${libs} --codex\nnpx --no-install ui-guardian search Modal`}
+            text={`npx --no-install ui-guardian init${libs} --assistants ${assistant}\nnpx --no-install ui-guardian doctor`}
           />
-          <h2>{t("3. Ask before coding", "3. 编码前先问 Codex")}</h2>
+          <h2>{t("3. Check a component", "3. 核对组件能力")}</h2>
           <p>
             {t(
-              "Reopen the trusted project in Codex. Use refresh after dependency changes. The CLI does not upload code; your agent may receive selected evidence.",
-              "在 Codex 里重新打开受信任项目，依赖变更后执行 refresh。CLI 不上传代码；使用助手时，证据可能进入模型上下文。",
+              "Reopen your trusted project and approve the server if prompted. The CLI works locally; evidence may enter your assistant’s context.",
+              "重新打开受信任的项目，需要时在编辑器确认启用服务。CLI 在本地运行，使用助手时证据可能进入模型上下文。",
             )}
           </p>
           <Snippet
+            key={assistant + zh}
             zh={zh}
-            key={String(zh)}
-            text={t(
-              "Use $ui-guardian to plan a weight dialog in 0.25 kg steps. Cite props and source lines. Explain any fallback. Do not edit files.",
-              "请使用 $ui-guardian 规划一个称重弹窗，步长 0.25 kg。先查现有组件，列出属性、源码行号及回退原因。不要改代码。",
-            )}
+            text={
+              assistant === "none"
+                ? "npx --no-install ui-guardian search Modal"
+                : t(
+                    "Use UI Guardian to plan a weight dialog in 0.25 kg steps. Cite props and source lines. Explain any fallback. Do not edit files.",
+                    "请使用 UI Guardian 规划一个称重弹窗，步长 0.25 kg。先查现有组件，列出属性、源码行号及回退原因。不要改代码。",
+                  )
+            }
           />
+          <details>
+            <summary>
+              {t("Review, refresh and uninstall", "审查、更新和卸载")}
+            </summary>
+            <p>
+              {t(
+                "Check staged JSX in Git. Refresh after changing dependencies. Preview removal before uninstalling.",
+                "只读检查 Git 暂存区的 JSX。依赖变更后刷新索引，卸载前可预览将移除的文件。",
+              )}
+            </p>
+            <Snippet
+              zh={zh}
+              text={"npx --no-install ui-guardian review --staged"}
+            />
+            <Snippet zh={zh} text={"npx --no-install ui-guardian refresh"} />
+            <Snippet
+              zh={zh}
+              text={"npx --no-install ui-guardian uninstall --dry-run"}
+            />
+            <p>
+              {t(
+                "To remove unchanged managed files run ui-guardian uninstall, then npm uninstall ui-guardian.",
+                "确认后运行 npx --no-install ui-guardian uninstall 移除未被修改的托管文件，再运行 npm uninstall ui-guardian。",
+              )}
+            </p>
+          </details>
+          <a href={pkg}>
+            {t("Download the installation archive", "直接下载安装包")}
+          </a>
         </article>
       </div>
       <div className="ug-actions">

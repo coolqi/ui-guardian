@@ -22,10 +22,13 @@ export function discover(root: string): string[] {
   const libs = Object.keys({
     ...pkg.dependencies,
     ...pkg.devDependencies,
-  }).filter((k) =>
-    /^(antd|@mui\/material|@chakra-ui\/react|@mantine\/core)$|(?:^|[\/-])(?:ui|design-system|components)(?:-|$)/.test(
-      k,
-    ),
+  }).filter(
+    (k) =>
+      k !== "ui-guardian" &&
+      k !== "@ui-guardian/project-cli" &&
+      /^(antd|@mui\/material|@chakra-ui\/react|@mantine\/core)$|(?:^|[\/-])(?:ui|design-system|components)(?:-|$)/.test(
+        k,
+      ),
   );
   if (
     (pkg.types || pkg.typings) &&

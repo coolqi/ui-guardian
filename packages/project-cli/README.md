@@ -1,41 +1,57 @@
-# UI Guardian · Project CLI
+# UI Guardian
 
-[Setup guide / 中文接入](https://coolqi.github.io/ui-guardian/#setup) · [How it works](../../docs/project-cli.md)
+Check React component APIs before coding, then review changed JSX against the same local library index. [English / 中文 setup](https://coolqi.github.io/ui-guardian/#setup) · [Source](https://github.com/coolqi/ui-guardian/tree/main/packages/project-cli)
 
-Use the libraries installed in **your** React project instead of the fixed catalog in the website's playground. This preview ships as a tarball on GitHub Pages, not a package from the npm registry. Requires Node 22.14+ and npm. Run from a trusted project root after installing its dependencies.
+## Quick start
 
-```sh
-npm install -D https://coolqi.github.io/ui-guardian/ui-guardian-project-cli-0.2.0.tgz
-npx --no-install ui-guardian init --dry-run
-npx --no-install ui-guardian init --codex
-npx --no-install ui-guardian search Modal
-```
-
-The first command changes package.json, the lockfile and node_modules. The preview command writes nothing. Initialization saves the chosen order, so later runs reuse it. Pass an explicit list to override it:
+In a trusted React project with dependencies installed (Node 22.14+ and npm), install the versioned GitHub Pages archive first:
 
 ```sh
-# Example only: replace @team/ui with a real installed dependency.
-npx --no-install ui-guardian init --libraries @team/ui,antd
-npx --no-install ui-guardian inspect @team/ui:Modal open onConfirm onOk
-# Alternatively, inside a library, index its own type entry.
-npx --no-install ui-guardian init --libraries ./dist/index.d.ts
+npm install -D https://coolqi.github.io/ui-guardian/ui-guardian-0.3.0.tgz
+npx ui-guardian init
+npx ui-guardian doctor
+npx ui-guardian search Modal
 ```
 
-Use the exact ID returned by search. An unindexed prop needs inspection, not an automatic rejection. Run `npx --no-install ui-guardian refresh` after changing types, docs or dependencies. Run `init --libraries ...` again to change the list. Add `--project PATH` to scan another local root. For reproducible Codex configuration install the package in that root first.
+In an interactive terminal, confirm the library list in priority order, then choose codex, claude, cursor, a comma-separated combination or none. The defaults are hints based on dependency names, project files and PATH, not proof of compatibility. In scripts, specify the choices directly.
 
-## Codex
+```sh
+# Replace @team/ui with an installed package name.
+npx ui-guardian init --libraries @team/ui,antd --dry-run
+npx ui-guardian init --libraries @team/ui,antd --assistants codex,claude,cursor
+npx ui-guardian inspect @team/ui:Modal open onConfirm onOk
+# Alternative inside a library: index its own TypeScript entry
+npx ui-guardian init --libraries ./dist/index.d.ts --codex
+```
 
-With `--codex` the CLI creates a project Skill and a project-local MCP configuration. It never modifies global settings. Existing files are preserved. For an existing configuration, review and merge the generated section in `.ui-guardian/mcp.example.toml` if the server isn't already defined. A standalone checkout used without a local installation can generate a machine-specific path; keep it local.
+Use the exact ID returned by search. A missing prop needs investigation, not automatic rejection. Reopen the trusted project from its root and enable the MCP server if your editor prompts. Try:
 
-Reopen the trusted project from its root. Ask:
+> Plan a weight dialog with 0.25 kg increments. Use UI Guardian to check local components first. Cite prop declarations, explain any fallback, and don't edit files.
 
-> Use $ui-guardian to plan a weight dialog with 0.25 kg increments. Check the local controls first, cite the prop definitions, and explain any fallback. Do not edit files.
+## What gets written?
 
-To troubleshoot, run `codex mcp get ui_guardian_project` in the project. This verifies discovery, not a model call. The read-only stdio server exposes **search_project_components** and **inspect_project_component**. If project integrations are disabled, use the CLI directly. This is not an automatic Git hook.
+- Local cache and file ownership records in .ui-guardian/ (gitignored by default).
+- Codex: .agents/skills/ui-guardian/SKILL.md and .codex/config.toml.
+- Claude Code: .claude/skills/ui-guardian/SKILL.md and .mcp.json.
+- Cursor: .cursor/rules/ui-guardian.mdc and .cursor/mcp.json.
 
-## Scope and privacy
+No global settings. Existing assistant files are preserved. Review pending paths and merge .ui-guardian/*.example.* manually if needed. Picking a different assistant later does not remove previous files. A temporary npx install generates an MCP command pinned to this release; a project dependency uses the local executable. Use a local install before configuring a shared project. Run commands at the project root or use --project PATH.
 
-- Only named TS/TSX React-like exports are candidates. Limited inference for overloaded components, generics, unions, default exports, nested namespaces and path aliases. The project mode does not use the demo review rules.
-- References are file hints matched by filename, Markdown headings or JSX tags in Storybook files, not verified usage or a generated semantic knowledge base.
-- Indexing does not execute library code or call a model. The index may contain private names, paths and types. Its local directory has a nested Git ignore file. Do not upload it. Connecting a model can send selected evidence into that model's context.
-- To uninstall, remove the package with `npm uninstall @ui-guardian/project-cli`, remove only the Skill and MCP section that this tool created, and delete the generated .ui-guardian folder if no longer needed.
+## Maintenance
+
+| Command after npx ui-guardian | Effect |
+|---|---|
+| doctor | Rebuild in memory, compare the index, check generated files and call both tools over stdio. Does not prove editor approval. Custom edits may require manual verification. |
+| review | Inspect unstaged and untracked JSX/TSX in this Git project. |
+| review --staged | Inspect staged JSX/TSX instead, comparing against the current project's installed libraries. |
+| refresh | Rebuild the index and update unchanged managed integrations after dependency or CLI changes. |
+| uninstall --dry-run | Preview files to remove and edits to keep. |
+| uninstall | Remove unchanged managed files only. Remove manually merged sections separately. |
+
+Install the newer versioned tarball, then refresh. To remove the dependency use **npm uninstall ui-guardian** after cleanup. Upgrading from the 0.2 preview? Remove the old @ui-guardian/project-cli dependency and manually reconcile its untracked assistant files before enabling new ones. Do not leave both binaries installed.
+
+## Boundaries
+
+- Named TS/TSX React-like exports only. Generics, overloaded signatures, unions, path aliases and nested namespaces can be incomplete. Documentation and Storybook matches are hints. Inspect the implementation.
+- Review detects selected dialog, grid and flex patterns. VERIFY is a request for human inspection, not approval or automatic rewriting. No Git hooks. The website planner and repository experiments use separate sample data.
+- No library execution or model calls during indexing. The index may contain private symbols and paths; keep it local. Read-only MCP tools search_project_components and inspect_project_component return selected evidence that may enter your assistant's context.
